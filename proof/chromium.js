@@ -11,12 +11,14 @@ function inBrowser() {
   }).observe({ type: 'layout-shift', buffered: true });
 }
 
+export { inBrowser };
+
 export async function engine() {
   return chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH ?? chromium.executablePath(),
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-background-networking'] });
 }
 
-async function throttle(session, narrow) {
+export async function throttle(session, narrow) {
   await session.send('Network.enable');
   await session.send('Network.setCacheDisabled', { cacheDisabled: true });
   if (narrow) {

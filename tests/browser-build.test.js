@@ -13,7 +13,7 @@ test('真实打包让分布和凭据模块只在各自工作区载入', async t 
   const split = await build('split', join(root, 'split'));
   const full = await build('single', join(root, 'single'));
   const main = split.chunks.find(row => row.entry);
-  assert.equal(main.dynamic.length, 5);
+  assert.equal(main.dynamic.length, 9);
   assert.equal(full.chunks.length, 1);
   assert.ok(main.bytes < full.chunks[0].bytes);
   assert.ok(main.brotli < full.chunks[0].brotli);
@@ -22,6 +22,12 @@ test('真实打包让分布和凭据模块只在各自工作区载入', async t 
   const chart = split.chunks.find(row => row.modules.includes('console/chart-engine.js'));
   assert.ok(chart.path.startsWith('/assets/chart-'));
   assert.ok(full.chunks[0].modules.includes('console/chart-engine.js'));
+  const cross = split.chunks.find(row => row.modules.includes('console/cross.js'));
+  assert.ok(cross.path.startsWith('/assets/cross-'));
+  const composer = split.chunks.find(row => row.modules.includes('console/cross-create.js'));
+  assert.ok(composer.path.startsWith('/assets/cross-create-'));
+  const jointShared = split.chunks.find(row => row.modules.includes('console/joint-shared.js'));
+  assert.ok(jointShared.path.startsWith('/assets/joint-shared-'));
   for (const chunk of split.chunks) {
     const file = await readFile(join(root, 'split', chunk.path));
     assert.equal(file.byteLength, chunk.bytes);

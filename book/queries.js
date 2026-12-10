@@ -1,9 +1,11 @@
-import { details, lot, overview } from '../lot/catalog.js';
+import { details, lot, overview, profiles } from '../lot/catalog.js';
 import { qualify, distribution } from '../qualification/judge.js';
 import { instruments, readHistory } from '../qualification/readings.js';
 import { integer, Invalid, requireTruth } from '../qualification/values.js';
 import { evidence } from './evidence.js';
 import { certificate, changes, decisionAt, summaries } from './releases.js';
+import { crossOverview } from './cross.js';
+import { jointBoardRead, jointCaseRead } from './joint.js';
 
 function intValue(value, min, max, name) {
   requireTruth(typeof value === 'string' && /^\d{1,6}$/.test(value), 'number', name + '不是有效整数');
@@ -26,13 +28,17 @@ export function read(ledger, path, params) {
       'filter', '目录查询条件无效');
     return overview(term, line, offset, limit, row => brief(ledger.get(row.id)));
   }
+  if (path === 'cross-overview') return crossOverview(ledger, params);
+  if (path === 'joint-case') return jointCaseRead(ledger, params.get('code'));
+  if (path === 'joint-board') return jointBoardRead(ledger, params);
   const id = params.get('id');
   const info = lot(id);
   requireTruth(info, 'batch', '批次不存在', 404);
   const file = ledger.get(id);
   const number = key => intValue(params.get(key), 1, 999999, '签发编号');
   switch (path) {
-    case 'details': return { ...details(id), ...brief(file), instruments, now: ledger.now() };
+    case 'details': return { ...details(id), ...brief(file), instruments, now: ledger.now(),
+      ranges: { thickness: profiles[info.profile].thickness, distortion: profiles[info.profile].distortion } };
     case 'history': return { revision: file.revision,
       readings: readHistory(info, file, params.get('unit'), params.get('metric')) };
     case 'inspect': return qualify(info, file);

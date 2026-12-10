@@ -6,6 +6,7 @@ import { applySheet } from '../qualification/sheet.js';
 import { capture } from '../qualification/readings.js';
 import { requireTruth, token } from '../qualification/values.js';
 import { cert, seal, sign } from './releases.js';
+import { certCase, jointActions } from './joint.js';
 
 const operations = { reading: capture, import: applySheet, sign };
 const schema = `
@@ -14,6 +15,9 @@ CREATE TABLE IF NOT EXISTS batch_file (
 ) STRICT;
 CREATE TABLE IF NOT EXISTS request (
   key TEXT PRIMARY KEY, signature TEXT NOT NULL, payload TEXT NOT NULL CHECK(json_valid(payload))
+) STRICT;
+CREATE TABLE IF NOT EXISTS joint_case (
+  code TEXT PRIMARY KEY, contents TEXT NOT NULL CHECK(json_valid(contents))
 ) STRICT;
 `;
 
@@ -45,13 +49,14 @@ export function openLedger(filename, clock = () => new Date()) {
   try {
     db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=4000');
     const version = db.prepare('PRAGMA user_version').get().user_version;
-    requireTruth([0, 1].includes(version), 'storage', '账册版本不受支持', 500);
-    db.exec('BEGIN IMMEDIATE;' + schema + 'PRAGMA user_version=1; COMMIT;');
+    requireTruth([0, 1, 2].includes(version), 'storage', '账册版本不受支持', 500);
+    db.exec('BEGIN IMMEDIATE;' + schema + 'PRAGMA user_version=2; COMMIT;');
     requireTruth(db.prepare('PRAGMA quick_check').get().quick_check === 'ok', 'storage', '账册完整性验证失败', 500);
     for (const row of db.prepare('SELECT * FROM batch_file').iterate()) {
       requireTruth(lot(row.id), 'storage', '账册中有未登记批次', 500);
       verify(row);
     }
+    for (const row of db.prepare('SELECT * FROM joint_case').iterate()) certCase(JSON.parse(row.contents));
   } catch (error) {
     db.close();
     throw error;
@@ -62,8 +67,28 @@ export function openLedger(filename, clock = () => new Date()) {
     INSERT INTO batch_file(id,version,contents) VALUES(?,?,?)
     ON CONFLICT(id) DO UPDATE SET version=excluded.version,contents=excluded.contents
   `);
+  const jointLookup = db.prepare('SELECT * FROM joint_case WHERE code=?');
+  const jointList = db.prepare('SELECT contents FROM joint_case ORDER BY rowid');
+  const jointSave = db.prepare(`
+    INSERT INTO joint_case(code,contents) VALUES(?,?)
+    ON CONFLICT(code) DO UPDATE SET contents=excluded.contents
+  `);
   const remember = db.prepare('INSERT INTO request(key,signature,payload) VALUES(?,?,?)');
   const now = () => clock().toISOString();
+
+  function jointGet(code) {
+    const row = jointLookup.get(code);
+    return row ? certCase(JSON.parse(row.contents)) : null;
+  }
+  function jointListAll() {
+    return jointList.all().map(row => certCase(JSON.parse(row.contents)));
+  }
+  function saveJoint(candidate) {
+    const { digest: _digest, ...payload } = candidate;
+    const record = { ...payload, digest: seal(payload) };
+    jointSave.run(record.code, JSON.stringify(record));
+    return record;
+  }
 
   function get(id) {
     requireTruth(lot(id), 'batch', '批次不存在', 404);
@@ -100,5 +125,37 @@ export function openLedger(filename, clock = () => new Date()) {
     }
   }
 
-  return { get, perform, now, close: () => db.close() };
+  function performJoint(action, requestKey, input) {
+    requireTruth(Object.hasOwn(jointActions, action), 'action', '联合办件不存在', 404);
+    requireTruth(input && typeof input === 'object' && !Array.isArray(input), 'input', '需要对象请求');
+    token(requestKey, '办理号');
+    const signature = seal({ joint: action, input });
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      const old = replay.get(requestKey);
+      if (old) {
+        requireTruth(old.signature === signature, 'request', '同一办理号不能提交其他操作', 409);
+        db.exec('COMMIT');
+        return { ...JSON.parse(old.payload), replayed: true };
+      }
+      const ctx = {
+        getBatch: id => get(id),
+        getCase: code => jointGet(code),
+        listCases: () => jointListAll(),
+        saveCase: candidate => saveJoint(candidate),
+        now,
+      };
+      const result = jointActions[action](ctx, input, now());
+      const response = { result, replayed: false };
+      remember.run(requestKey, signature, JSON.stringify(response));
+      db.exec('COMMIT');
+      return response;
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  }
+
+  return { get, perform, performJoint, now, close: () => db.close(),
+    jointGet, jointList: jointListAll };
 }

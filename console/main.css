@@ -54,3 +54,40 @@ canvas { display: block; width: 100%; height: auto; background: #f4f8fd; }
 @media (max-width: 650px) { .columns { grid-template-columns: 1fr; } }
 textarea { width: 100%; resize: vertical; font: 0.9rem/1.4 ui-monospace, monospace; }
 code { overflow-wrap: anywhere; }
+
+/* 跨批概览与联合复核 */
+.cross-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 18px; align-items: center; }
+.cross-entry h2 { margin-bottom: 4px; }
+.cross-entry a { white-space: nowrap; }
+.cross-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 8px; }
+.cross-head h1, .cross-head h2 { margin: 0; }
+.cross-chart { width: 100%; height: auto; display: block; border: 1px solid #d4dde3; border-radius: 4px; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 650;
+  border: 1px solid transparent; white-space: nowrap; }
+.badge-issued, .item-status-done { background: #e7f0ea; color: #18523a; border-color: #9cc6b2; }
+.badge-current, .item-status-claimed { background: #e8f0f7; color: #154f71; border-color: #a9c6da; }
+.badge-empty, .item-status-open { background: #f6e9e5; color: #873924; border-color: #d9aaa0; }
+.badge-other-device { background: #f6f0e2; color: #7a5410; border-color: #d8c28a; }
+.legend-line { font-size: 0.9rem; line-height: 2; }
+.cross-batch[data-batch-status="empty"] { border-style: dashed; }
+.cross-tray { border-color: #889eac; }
+.scope-block { background: #f2f7fa; border: 1px solid #d4dde3; border-radius: 5px; padding: 10px 12px; display: grid; gap: 5px; margin: 8px 0; }
+.scope-block p { margin: 0; }
+.claim-block, .task-block, .completion-block { border-left: 4px solid #2f6f8f; background: #f7fafc;
+  padding: 10px 12px; border-radius: 0 5px 5px 0; margin: 10px 0; display: grid; gap: 6px; }
+.completion-block { border-left-color: #236f58; background: #f1f7f4; }
+.basis-line { margin: 6px 0; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.timeline li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 12px; font-size: 0.9rem;
+  padding-bottom: 8px; border-bottom: 1px dashed #d4dde3; }
+.event-time { font-family: ui-monospace, monospace; font-size: 0.8rem; color: #3e5b6c; }
+.reconfirm-log { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 3px; font-size: 0.86rem; }
+.claim-form, .retest-form { margin-top: 10px; }
+[data-select-evidence] { width: auto; min-height: 0; transform: scale(1.25); justify-self: center; }
+/* 作曲器分块在 ready 之后按需挂载：预留等高槽位，避免插入时产生布局位移 */
+[data-tray-slot] { min-height: 340px; }
+@media (max-width: 650px) {
+  .cross-entry { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  [data-tray-slot] { min-height: 360px; }
+}

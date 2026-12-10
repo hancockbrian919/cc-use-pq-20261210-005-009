@@ -65,6 +65,11 @@ async function dispatch(ledger, request, response, url) {
   }
   requireTruth(request.method === 'POST', 'method', '不支持的请求方法', 405);
   const body = await readBody(request);
+  if (path.startsWith('joint/')) {
+    const outcome = ledger.performJoint(path.slice('joint/'.length), body.request, body.data);
+    write(response, outcome.replayed ? 200 : 201, json, outcome);
+    return;
+  }
   if (path === 'sheet-preview') {
     const info = lot(body.id);
     requireTruth(info, 'batch', '批次不存在', 404);

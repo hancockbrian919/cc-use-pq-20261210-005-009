@@ -1,13 +1,17 @@
-import { catalog } from './catalog.js';
 import { api, el, link, title } from './ui.js';
 
 const views = {
+  catalog: ['批次目录', () => import('./catalog.js')],
+  cross: ['跨批概览', () => import('./cross.js')],
+  joint: ['联合复核', () => import('./joint.js')],
+  board: ['工位接办台', () => import('./board.js')],
   sheet: ['清单导入', () => import('./sheet.js')],
   check: ['放行核对', () => import('./check.js')],
   input: ['检测录入', () => import('./register.js')],
   chart: ['读数分布', () => import('./chart.js')],
   archive: ['签发档案', () => import('./archive.js')],
 };
+const globalAreas = new Set(['catalog', 'cross', 'joint', 'board']);
 const main = document.querySelector('#main');
 const feedback = document.querySelector('#feedback');
 let active;
@@ -20,9 +24,17 @@ function open(args) {
 
 function scope(id, area) {
   return el('nav', { 'aria-label': '批次工作区' }, link('批次目录', {}),
-    Object.entries(views).map(([view, [name]]) => el('a', {
+    Object.entries(views).filter(([key]) => !globalAreas.has(key)).map(([view, [name]]) => el('a', {
       href: '/?' + new URLSearchParams({ view, id }), 'aria-current': view === area ? 'page' : null,
-    }, name)));
+    }, name)),
+    el('a', { href: '/?view=cross' }, '跨批概览'));
+}
+
+function globalScope(area) {
+  return el('nav', { 'aria-label': '跨批复核工作区' },
+    link('批次目录', {}),
+    el('a', { href: '/?view=cross', 'aria-current': area === 'cross' ? 'page' : null }, '跨批分布概览'),
+    el('a', { href: '/?view=board', 'aria-current': area === 'board' || area === 'joint' ? 'page' : null }, '工位接办台'));
 }
 
 async function submit(path, id, data) {
@@ -47,10 +59,12 @@ async function render() {
   const query = new URL(location.href).searchParams;
   const id = query.get('id');
   const requested = query.get('view');
-  const area = id && Object.hasOwn(views, requested) ? requested : 'catalog';
-  const read = (path, args) => api(path, { ...(id && area !== 'catalog' ? { id } : {}), ...args },
+  const area = globalAreas.has(requested) ? requested : (id && Object.hasOwn(views, requested) ? requested : 'catalog');
+  const read = (path, args) => api(path, { ...(id && area !== 'catalog' && !globalAreas.has(area) ? { id } : {}), ...args },
     { signal: controller.signal });
   const write = (path, data) => submit(path, id, data);
+  const writeFor = (path, data, batchId) => submit(path, batchId, data);
+  const writeJoint = (action, data) => submit('joint/' + action, null, data);
   const report = (message, error = false) => {
     if (!live()) return;
     feedback.textContent = message;
@@ -59,11 +73,12 @@ async function render() {
   const refresh = () => { if (live()) void render(); };
   main.removeAttribute('data-area');
   main.setAttribute('aria-busy', 'true');
-  main.replaceChildren(...(area === 'catalog' ? [] : [scope(id, area)]));
+  main.replaceChildren(...(area === 'catalog' ? [] : [globalAreas.has(area) ? globalScope(area) : scope(id, area)]));
   report('');
   try {
-    const view = area === 'catalog' ? catalog : (await views[area][1]()).render;
-    const rows = await view({ id, read, write, query, open, report, refresh, live });
+    const viewModule = await views[area][1]();
+    const view = viewModule.render ?? viewModule.catalog;
+    const rows = await view({ id, read, write, writeFor, writeJoint, query, open, report, refresh, live });
     if (!live()) return;
     main.append(...rows);
     main.dataset.area = area;

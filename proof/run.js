@@ -38,7 +38,7 @@ export async function acceptance() {
     const single = await running(browser, join(folder, 'single'), journey, false);
     const mobile = await running(browser, join(folder, 'split'), narrow, true);
     assert.deepEqual(split.outcome, single.outcome);
-    assert.equal(split.phases[0].script.files.length, 1);
+    assert.equal(split.phases[0].script.files.length, 2);
     assert.equal(single.coverage.length, 1);
     assert.ok(split.coverage.length >= 6);
     for (const run of [split, single, mobile]) {

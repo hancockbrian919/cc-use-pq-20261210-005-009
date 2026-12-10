@@ -29,6 +29,15 @@ function valueFor(metric, value) {
   return integer(value, 0, 3000, '测量读数');
 }
 
+// 原读数是否构成必须接替的阻断：设备已过期（失准），或有效仪器下数值超出本批规格。
+function replaceableBlocker(info, previous) {
+  if (!previous.valid) return true;
+  if (previous.metric === 'visual') return previous.value !== 'clear';
+  const band = profiles[info.profile][previous.metric];
+  return typeof previous.value === 'number' &&
+    (previous.value < band.min || previous.value > band.max);
+}
+
 export function capture(info, file, raw, recordedAt) {
   const details = unitSpec(info, raw, recordedAt);
   const previous = currentReadings(file).get(raw.unit + ':' + raw.metric);
@@ -36,8 +45,8 @@ export function capture(info, file, raw, recordedAt) {
   let reason = null;
   if (previous) {
     requireTruth(raw.replaces === previous.id, 'retest', '请明确选择当前读数作为复测依据', 409);
-    requireTruth(!previous.valid && details.valid && previous.at < details.at,
-      'retest', '仅可用检测时间更晚的有效设备复测失准读数', 422);
+    requireTruth(replaceableBlocker(info, previous) && details.valid && previous.at < details.at,
+      'retest', '仅可用检测时间更晚的有效设备复测失准或超差读数', 422);
     replaces = previous.id;
     reason = str(raw.reason, 120, '复测依据');
   } else {

@@ -1,0 +1,2024 @@
+{
+  "generatedAt": "2026-12-10T17:20:38.200Z",
+  "chromium": "141.0.7390.37",
+  "origin": "http://127.0.0.1:32829",
+  "buildDir": "/workspace/dist/split",
+  "throttling": {
+    "viewport": "390x844",
+    "latencyMs": 50,
+    "downloadBytesPerSecond": 640000,
+    "uploadBytesPerSecond": 270000,
+    "cpuRate": 3,
+    "cacheDisabled": true
+  },
+  "budgetLimitBytes": 16384,
+  "checks": [
+    {
+      "name": "概览定位段脚本+接口实传 ≤ 16 KiB",
+      "ok": true,
+      "detail": {
+        "limit": 16384,
+        "transfer": 16046,
+        "response": 15146,
+        "scriptTransfer": 14137,
+        "apiTransfer": 1909,
+        "scriptResponse": 13537,
+        "apiResponse": 1609,
+        "ok": true
+      }
+    },
+    {
+      "name": "四批概览齐全且分清三种情况",
+      "ok": true,
+      "detail": {
+        "P-023": "current",
+        "P-024": "current",
+        "P-025": "empty",
+        "P-026": "issued"
+      }
+    },
+    {
+      "name": "P-024 用支架规格 980–1020 定位 1036 异常",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "P-026 用罩件规格 740–780 定位 791 且绑定签发 #1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "P-025 明确缺厚度有效读数",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "概览提供 11 个可定位厚度点与勾选证据",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "切到翘曲后缺资料批 P-025 出现实测且用 0–35 边界",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "罩件翘曲边界为 0–24",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "P-024 明细按本批规格显示阻断",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "旧版单批分布地址仍可查 P-024 单案原值 1036 与 980–1020 带",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "只看图与明细、未发起复核时接办台为空承诺",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "业务接口在发起前没有任何联合复核",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "勾选后作曲器显示两个批次",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "联合复核创建接口返回 201",
+      "ok": true,
+      "detail": {
+        "method": "POST",
+        "path": "/api/joint/create",
+        "status": 201
+      }
+    },
+    {
+      "name": "P-024 项承接“一组明确实测”锚点 #7（1036 / 980–1020）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "P-026 项承接签发 #1 的冻结读数 #7（791 / 740–780）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "P-026 工位台只看到本批待认领项且写明承接签发",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "认领后固定承接签发 #1/读数 #7 并下发必补复验",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "有效仪器原超差 #7 被本次复测 #13=768 实际接住（replaces=7）",
+      "ok": true,
+      "detail": {
+        "id": 13,
+        "unit": "T3",
+        "box": "B",
+        "metric": "thickness",
+        "instrument": "gauge",
+        "at": "2026-12-08T10:00:00.000Z",
+        "recordedAt": "2026-12-10T09:00:00.000Z",
+        "valid": true,
+        "value": 768,
+        "analyst": "高工",
+        "replaces": 7,
+        "reason": "联合复核JR-01补查：P-026台面测厚仪复测T3"
+      }
+    },
+    {
+      "name": "P-026 复测与核对完成且放行状态 eligible",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "原签发 #1 仍按原号查验且冻结 791/隔离",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "新签发 #2 接住复测 #13=768 并放行",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "两份 CSV 各自按原号保留原超差与新复测行",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "复核单显示 P-026 已完成并指向最新签发 #2",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "办理台可查到其他批（P-026）已完成的工位办理",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "新事实登记为 P-024 读数 #10 并接替原锚点 #7",
+      "ok": true,
+      "detail": {
+        "revision": 10,
+        "result": {
+          "id": 10,
+          "unit": "T3",
+          "box": "B",
+          "metric": "thickness",
+          "instrument": "gauge",
+          "at": "2026-12-08T08:30:00.000Z",
+          "recordedAt": "2026-12-10T09:00:00.000Z",
+          "valid": true,
+          "value": 1031,
+          "analyst": "另一检验员",
+          "replaces": 7,
+          "reason": "加测仍超上限，构成新事实"
+        },
+        "replayed": false
+      }
+    },
+    {
+      "name": "未承接的 P-024 项被标出依据变化（#7 已被 #10 接替）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "复盘员重新确认后锚点固定到当前实测 #10 并留痕",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "P-024 工位看到的是重新确认后的明确实测组 #10=1031 与支架规格",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "P-024 有效仪器超差链 #10→#11=1006 被接住",
+      "ok": true,
+      "detail": {
+        "id": 11,
+        "unit": "T3",
+        "box": "B",
+        "metric": "thickness",
+        "instrument": "gauge",
+        "at": "2026-12-09T14:00:00.000Z",
+        "recordedAt": "2026-12-10T09:00:00.000Z",
+        "valid": true,
+        "value": 1006,
+        "analyst": "罗工",
+        "replaces": 10,
+        "reason": "联合复核JR-01补查：P-024工位有效仪复测"
+      }
+    },
+    {
+      "name": "重开概览只见最新点 #11=1006，但已承接证据仍固定 #10、办结链指向 #11",
+      "ok": true,
+      "detail": {
+        "latest": {
+          "id": 11,
+          "unit": "T3",
+          "box": "B",
+          "value": 1006,
+          "state": "pass",
+          "issued": null
+        },
+        "i1": {
+          "anchor": 10,
+          "task": 10,
+          "done": 11
+        }
+      }
+    },
+    {
+      "name": "P-024 工位卡片任务锚点仍为认领时的 #10",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "P-024 新签发 #1 放行且含复测 #11=1006",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "复核单两项均办结且保留全部时序事件",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "办理台列出两批不同工位的完成办理",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "接口终态：一笔 JR-01 含两个 done 项，工位分别留痕",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "角色 reviewer-overview 无浏览器错误",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "角色 reviewer-overview CLS ≤ 0.05",
+      "ok": true,
+      "detail": {
+        "cls": 0
+      }
+    },
+    {
+      "name": "角色 old-single-chart 无浏览器错误",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "角色 old-single-chart CLS ≤ 0.05",
+      "ok": true,
+      "detail": {
+        "cls": 0
+      }
+    },
+    {
+      "name": "角色 board-empty-before-issue 无浏览器错误",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "角色 board-empty-before-issue CLS ≤ 0.05",
+      "ok": true,
+      "detail": {
+        "cls": 0
+      }
+    },
+    {
+      "name": "角色 station-P-026 无浏览器错误",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "角色 station-P-026 CLS ≤ 0.05",
+      "ok": true,
+      "detail": {
+        "cls": 0
+      }
+    },
+    {
+      "name": "角色 quality-P-026 无浏览器错误",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "角色 quality-P-026 CLS ≤ 0.05",
+      "ok": true,
+      "detail": {
+        "cls": 0
+      }
+    },
+    {
+      "name": "角色 station-P-024 无浏览器错误",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "角色 station-P-024 CLS ≤ 0.05",
+      "ok": true,
+      "detail": {
+        "cls": 0
+      }
+    },
+    {
+      "name": "角色 quality-P-024 无浏览器错误",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "角色 quality-P-024 CLS ≤ 0.05",
+      "ok": true,
+      "detail": {
+        "cls": 0
+      }
+    }
+  ],
+  "budget": {
+    "limit": 16384,
+    "transfer": 16046,
+    "response": 15146,
+    "scriptTransfer": 14137,
+    "apiTransfer": 1909,
+    "scriptResponse": 13537,
+    "apiResponse": 1609,
+    "ok": true
+  },
+  "maxCls": 0,
+  "roles": [
+    {
+      "name": "reviewer-overview",
+      "cls": 0,
+      "errors": [],
+      "apiCalls": [
+        {
+          "method": "GET",
+          "path": "/api/cross-overview?metric=thickness&instrument=gauge",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/cross-overview?metric=distortion&instrument=flat",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/cross-overview?metric=thickness&instrument=gauge",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/details?id=P-024",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspect?id=P-024",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/cross-overview?metric=thickness&instrument=gauge",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/joint/create",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/joint-case?code=JR-01",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/joint-case?code=JR-01",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/joint-board",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/joint-case?code=JR-01",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/joint/reconfirm",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/joint-case?code=JR-01",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/joint-case?code=JR-01",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/joint-board",
+          "status": 200
+        }
+      ],
+      "segments": [
+        {
+          "name": "01-overview-locate",
+          "elapsed": 287,
+          "script": {
+            "response": 13537,
+            "transfer": 14137,
+            "files": [
+              {
+                "path": "/assets/main-0d1eb8d2.js",
+                "start": 63,
+                "end": 135,
+                "response": 6871,
+                "transfer": 7171
+              },
+              {
+                "path": "/assets/cross-dc5906f1.js",
+                "start": 152,
+                "end": 215,
+                "response": 6666,
+                "transfer": 6966
+              }
+            ]
+          },
+          "api": {
+            "response": 1609,
+            "transfer": 1909,
+            "files": [
+              {
+                "path": "/api/cross-overview",
+                "start": 219,
+                "end": 278,
+                "response": 1609,
+                "transfer": 1909
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/main.css",
+              "start": 63,
+              "duration": 69,
+              "response": 5192,
+              "transfer": 5492,
+              "decoded": 5192
+            },
+            {
+              "path": "/assets/main-0d1eb8d2.js",
+              "start": 63,
+              "duration": 72,
+              "response": 6871,
+              "transfer": 7171,
+              "decoded": 6871
+            },
+            {
+              "path": "/assets/cross-dc5906f1.js",
+              "start": 152,
+              "duration": 63,
+              "response": 6666,
+              "transfer": 6966,
+              "decoded": 6666
+            },
+            {
+              "path": "/favicon.ico",
+              "start": 177,
+              "duration": 55,
+              "response": 43,
+              "transfer": 343,
+              "decoded": 43
+            },
+            {
+              "path": "/api/cross-overview?metric=thickness&instrument=gauge",
+              "start": 219,
+              "duration": 59,
+              "response": 1609,
+              "transfer": 1909,
+              "decoded": 1609
+            }
+          ]
+        },
+        {
+          "name": "02-composer-mounted",
+          "elapsed": 106,
+          "script": {
+            "response": 2194,
+            "transfer": 2494,
+            "files": [
+              {
+                "path": "/assets/cross-create-792e3e9a.js",
+                "start": 287,
+                "end": 342,
+                "response": 2194,
+                "transfer": 2494
+              }
+            ]
+          },
+          "api": {
+            "response": 0,
+            "transfer": 0,
+            "files": []
+          },
+          "requests": [
+            {
+              "path": "/assets/cross-create-792e3e9a.js",
+              "start": 287,
+              "duration": 55,
+              "response": 2194,
+              "transfer": 2494,
+              "decoded": 2194
+            }
+          ]
+        },
+        {
+          "name": "03-metric-switch-back",
+          "elapsed": 205,
+          "script": {
+            "response": 0,
+            "transfer": 0,
+            "files": []
+          },
+          "api": {
+            "response": 3328,
+            "transfer": 3928,
+            "files": [
+              {
+                "path": "/api/cross-overview",
+                "start": 430,
+                "end": 489,
+                "response": 1719,
+                "transfer": 2019
+              },
+              {
+                "path": "/api/cross-overview",
+                "start": 508,
+                "end": 564,
+                "response": 1609,
+                "transfer": 1909
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/api/cross-overview?metric=distortion&instrument=flat",
+              "start": 430,
+              "duration": 59,
+              "response": 1719,
+              "transfer": 2019,
+              "decoded": 1719
+            },
+            {
+              "path": "/api/cross-overview?metric=thickness&instrument=gauge",
+              "start": 508,
+              "duration": 56,
+              "response": 1609,
+              "transfer": 1909,
+              "decoded": 1609
+            }
+          ]
+        },
+        {
+          "name": "04-batch-detail",
+          "elapsed": 208,
+          "script": {
+            "response": 2901,
+            "transfer": 3201,
+            "files": [
+              {
+                "path": "/assets/check-1cc9960b.js",
+                "start": 615,
+                "end": 674,
+                "response": 2901,
+                "transfer": 3201
+              }
+            ]
+          },
+          "api": {
+            "response": 2157,
+            "transfer": 2757,
+            "files": [
+              {
+                "path": "/api/details",
+                "start": 676,
+                "end": 729,
+                "response": 929,
+                "transfer": 1229
+              },
+              {
+                "path": "/api/inspect",
+                "start": 676,
+                "end": 731,
+                "response": 1228,
+                "transfer": 1528
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/assets/check-1cc9960b.js",
+              "start": 615,
+              "duration": 58,
+              "response": 2901,
+              "transfer": 3201,
+              "decoded": 2901
+            },
+            {
+              "path": "/api/details?id=P-024",
+              "start": 676,
+              "duration": 53,
+              "response": 929,
+              "transfer": 1229,
+              "decoded": 929
+            },
+            {
+              "path": "/api/inspect?id=P-024",
+              "start": 676,
+              "duration": 55,
+              "response": 1228,
+              "transfer": 1528,
+              "decoded": 1228
+            }
+          ]
+        },
+        {
+          "name": "05-issue-joint-review",
+          "elapsed": 1308,
+          "script": {
+            "response": 9929,
+            "transfer": 10529,
+            "files": [
+              {
+                "path": "/assets/joint-0e71dbec.js",
+                "start": 1885,
+                "end": 1946,
+                "response": 4339,
+                "transfer": 4639
+              },
+              {
+                "path": "/assets/joint-shared-3ffdd788.js",
+                "start": 1947,
+                "end": 2007,
+                "response": 5590,
+                "transfer": 5890
+              }
+            ]
+          },
+          "api": {
+            "response": 5769,
+            "transfer": 6669,
+            "files": [
+              {
+                "path": "/api/cross-overview",
+                "start": 842,
+                "end": 897,
+                "response": 1609,
+                "transfer": 1909
+              },
+              {
+                "path": "/api/joint/create",
+                "start": 1816,
+                "end": 1880,
+                "response": 2056,
+                "transfer": 2356
+              },
+              {
+                "path": "/api/joint-case",
+                "start": 2010,
+                "end": 2067,
+                "response": 2104,
+                "transfer": 2404
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/api/cross-overview?metric=thickness&instrument=gauge",
+              "start": 842,
+              "duration": 55,
+              "response": 1609,
+              "transfer": 1909,
+              "decoded": 1609
+            },
+            {
+              "path": "/api/joint/create",
+              "start": 1816,
+              "duration": 64,
+              "response": 2056,
+              "transfer": 2356,
+              "decoded": 2056
+            },
+            {
+              "path": "/assets/joint-0e71dbec.js",
+              "start": 1885,
+              "duration": 61,
+              "response": 4339,
+              "transfer": 4639,
+              "decoded": 4339
+            },
+            {
+              "path": "/assets/joint-shared-3ffdd788.js",
+              "start": 1947,
+              "duration": 60,
+              "response": 5590,
+              "transfer": 5890,
+              "decoded": 5590
+            },
+            {
+              "path": "/api/joint-case?code=JR-01",
+              "start": 2010,
+              "duration": 57,
+              "response": 2104,
+              "transfer": 2404,
+              "decoded": 2104
+            }
+          ]
+        },
+        {
+          "name": "R-sees-A-done",
+          "elapsed": 1946,
+          "script": {
+            "response": 0,
+            "transfer": 0,
+            "files": []
+          },
+          "api": {
+            "response": 3272,
+            "transfer": 3572,
+            "files": [
+              {
+                "path": "/api/joint-case",
+                "start": 3949,
+                "end": 4008,
+                "response": 3272,
+                "transfer": 3572
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/api/joint-case?code=JR-01",
+              "start": 3949,
+              "duration": 59,
+              "response": 3272,
+              "transfer": 3572,
+              "decoded": 3272
+            }
+          ]
+        },
+        {
+          "name": "R-query-completed-A",
+          "elapsed": 238,
+          "script": {
+            "response": 7073,
+            "transfer": 7373,
+            "files": [
+              {
+                "path": "/assets/board-984ff017.js",
+                "start": 4084,
+                "end": 4148,
+                "response": 7073,
+                "transfer": 7373
+              }
+            ]
+          },
+          "api": {
+            "response": 3330,
+            "transfer": 3630,
+            "files": [
+              {
+                "path": "/api/joint-board",
+                "start": 4151,
+                "end": 4209,
+                "response": 3330,
+                "transfer": 3630
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/assets/board-984ff017.js",
+              "start": 4084,
+              "duration": 64,
+              "response": 7073,
+              "transfer": 7373,
+              "decoded": 7073
+            },
+            {
+              "path": "/api/joint-board",
+              "start": 4151,
+              "duration": 58,
+              "response": 3330,
+              "transfer": 3630,
+              "decoded": 3330
+            }
+          ]
+        },
+        {
+          "name": "R-reconfirm-B",
+          "elapsed": 409,
+          "script": {
+            "response": 0,
+            "transfer": 0,
+            "files": []
+          },
+          "api": {
+            "response": 10692,
+            "transfer": 11592,
+            "files": [
+              {
+                "path": "/api/joint-case",
+                "start": 4354,
+                "end": 4413,
+                "response": 3296,
+                "transfer": 3596
+              },
+              {
+                "path": "/api/joint/reconfirm",
+                "start": 4506,
+                "end": 4568,
+                "response": 3712,
+                "transfer": 4012
+              },
+              {
+                "path": "/api/joint-case",
+                "start": 4570,
+                "end": 4628,
+                "response": 3684,
+                "transfer": 3984
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/api/joint-case?code=JR-01",
+              "start": 4354,
+              "duration": 59,
+              "response": 3296,
+              "transfer": 3596,
+              "decoded": 3296
+            },
+            {
+              "path": "/api/joint/reconfirm",
+              "start": 4506,
+              "duration": 63,
+              "response": 3712,
+              "transfer": 4012,
+              "decoded": 3712
+            },
+            {
+              "path": "/api/joint-case?code=JR-01",
+              "start": 4570,
+              "duration": 58,
+              "response": 3684,
+              "transfer": 3984,
+              "decoded": 3684
+            }
+          ]
+        },
+        {
+          "name": "R-final-case-refresh",
+          "elapsed": 1861,
+          "script": {
+            "response": 0,
+            "transfer": 0,
+            "files": []
+          },
+          "api": {
+            "response": 4865,
+            "transfer": 5165,
+            "files": [
+              {
+                "path": "/api/joint-case",
+                "start": 6479,
+                "end": 6540,
+                "response": 4865,
+                "transfer": 5165
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/api/joint-case?code=JR-01",
+              "start": 6479,
+              "duration": 61,
+              "response": 4865,
+              "transfer": 5165,
+              "decoded": 4865
+            }
+          ]
+        },
+        {
+          "name": "R-final-board",
+          "elapsed": 99,
+          "script": {
+            "response": 0,
+            "transfer": 0,
+            "files": []
+          },
+          "api": {
+            "response": 4923,
+            "transfer": 5223,
+            "files": [
+              {
+                "path": "/api/joint-board",
+                "start": 6592,
+                "end": 6653,
+                "response": 4923,
+                "transfer": 5223
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/api/joint-board",
+              "start": 6592,
+              "duration": 62,
+              "response": 4923,
+              "transfer": 5223,
+              "decoded": 4923
+            }
+          ]
+        }
+      ],
+      "shifts": []
+    },
+    {
+      "name": "old-single-chart",
+      "cls": 0,
+      "errors": [],
+      "apiCalls": [
+        {
+          "method": "GET",
+          "path": "/api/archive?id=P-024",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/distribution?id=P-024&metric=thickness",
+          "status": 200
+        }
+      ],
+      "segments": [
+        {
+          "name": "old-chart",
+          "elapsed": 359,
+          "script": {
+            "response": 12340,
+            "transfer": 12940,
+            "files": [
+              {
+                "path": "/assets/main-0d1eb8d2.js",
+                "start": 62,
+                "end": 133,
+                "response": 6871,
+                "transfer": 7171
+              },
+              {
+                "path": "/assets/chart-d69dd7eb.js",
+                "start": 147,
+                "end": 205,
+                "response": 5469,
+                "transfer": 5769
+              }
+            ]
+          },
+          "api": {
+            "response": 270,
+            "transfer": 870,
+            "files": [
+              {
+                "path": "/api/archive",
+                "start": 208,
+                "end": 260,
+                "response": 14,
+                "transfer": 314
+              },
+              {
+                "path": "/api/distribution",
+                "start": 267,
+                "end": 322,
+                "response": 256,
+                "transfer": 556
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/main.css",
+              "start": 62,
+              "duration": 67,
+              "response": 5192,
+              "transfer": 5492,
+              "decoded": 5192
+            },
+            {
+              "path": "/assets/main-0d1eb8d2.js",
+              "start": 62,
+              "duration": 72,
+              "response": 6871,
+              "transfer": 7171,
+              "decoded": 6871
+            },
+            {
+              "path": "/assets/chart-d69dd7eb.js",
+              "start": 147,
+              "duration": 58,
+              "response": 5469,
+              "transfer": 5769,
+              "decoded": 5469
+            },
+            {
+              "path": "/api/archive?id=P-024",
+              "start": 208,
+              "duration": 53,
+              "response": 14,
+              "transfer": 314,
+              "decoded": 14
+            },
+            {
+              "path": "/api/distribution?id=P-024&metric=thickness",
+              "start": 267,
+              "duration": 55,
+              "response": 256,
+              "transfer": 556,
+              "decoded": 256
+            }
+          ]
+        }
+      ],
+      "shifts": []
+    },
+    {
+      "name": "board-empty-before-issue",
+      "cls": 0,
+      "errors": [],
+      "apiCalls": [
+        {
+          "method": "GET",
+          "path": "/api/joint-board",
+          "status": 200
+        }
+      ],
+      "segments": [
+        {
+          "name": "board-empty",
+          "elapsed": 360,
+          "script": {
+            "response": 19534,
+            "transfer": 20434,
+            "files": [
+              {
+                "path": "/assets/main-0d1eb8d2.js",
+                "start": 62,
+                "end": 132,
+                "response": 6871,
+                "transfer": 7171
+              },
+              {
+                "path": "/assets/board-984ff017.js",
+                "start": 146,
+                "end": 208,
+                "response": 7073,
+                "transfer": 7373
+              },
+              {
+                "path": "/assets/joint-shared-3ffdd788.js",
+                "start": 209,
+                "end": 271,
+                "response": 5590,
+                "transfer": 5890
+              }
+            ]
+          },
+          "api": {
+            "response": 58,
+            "transfer": 358,
+            "files": [
+              {
+                "path": "/api/joint-board",
+                "start": 274,
+                "end": 327,
+                "response": 58,
+                "transfer": 358
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/main.css",
+              "start": 62,
+              "duration": 66,
+              "response": 5192,
+              "transfer": 5492,
+              "decoded": 5192
+            },
+            {
+              "path": "/assets/main-0d1eb8d2.js",
+              "start": 62,
+              "duration": 70,
+              "response": 6871,
+              "transfer": 7171,
+              "decoded": 6871
+            },
+            {
+              "path": "/assets/board-984ff017.js",
+              "start": 146,
+              "duration": 62,
+              "response": 7073,
+              "transfer": 7373,
+              "decoded": 7073
+            },
+            {
+              "path": "/assets/joint-shared-3ffdd788.js",
+              "start": 209,
+              "duration": 62,
+              "response": 5590,
+              "transfer": 5890,
+              "decoded": 5590
+            },
+            {
+              "path": "/api/joint-board",
+              "start": 274,
+              "duration": 54,
+              "response": 58,
+              "transfer": 358,
+              "decoded": 58
+            }
+          ]
+        }
+      ],
+      "shifts": []
+    },
+    {
+      "name": "station-P-026",
+      "cls": 0,
+      "errors": [],
+      "apiCalls": [
+        {
+          "method": "GET",
+          "path": "/api/joint-board?batch=P-026",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/joint/claim",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/joint-board?batch=P-026",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/reading",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/joint-board?batch=P-026",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/joint/complete",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/joint-board?batch=P-026",
+          "status": 200
+        }
+      ],
+      "segments": [
+        {
+          "name": "A-claim",
+          "elapsed": 657,
+          "script": {
+            "response": 19534,
+            "transfer": 20434,
+            "files": [
+              {
+                "path": "/assets/main-0d1eb8d2.js",
+                "start": 66,
+                "end": 137,
+                "response": 6871,
+                "transfer": 7171
+              },
+              {
+                "path": "/assets/board-984ff017.js",
+                "start": 160,
+                "end": 222,
+                "response": 7073,
+                "transfer": 7373
+              },
+              {
+                "path": "/assets/joint-shared-3ffdd788.js",
+                "start": 224,
+                "end": 285,
+                "response": 5590,
+                "transfer": 5890
+              }
+            ]
+          },
+          "api": {
+            "response": 6166,
+            "transfer": 7066,
+            "files": [
+              {
+                "path": "/api/joint-board",
+                "start": 288,
+                "end": 344,
+                "response": 1405,
+                "transfer": 1705
+              },
+              {
+                "path": "/api/joint/claim",
+                "start": 458,
+                "end": 519,
+                "response": 2744,
+                "transfer": 3044
+              },
+              {
+                "path": "/api/joint-board",
+                "start": 521,
+                "end": 576,
+                "response": 2017,
+                "transfer": 2317
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/main.css",
+              "start": 66,
+              "duration": 69,
+              "response": 5192,
+              "transfer": 5492,
+              "decoded": 5192
+            },
+            {
+              "path": "/assets/main-0d1eb8d2.js",
+              "start": 66,
+              "duration": 71,
+              "response": 6871,
+              "transfer": 7171,
+              "decoded": 6871
+            },
+            {
+              "path": "/assets/board-984ff017.js",
+              "start": 160,
+              "duration": 62,
+              "response": 7073,
+              "transfer": 7373,
+              "decoded": 7073
+            },
+            {
+              "path": "/assets/joint-shared-3ffdd788.js",
+              "start": 224,
+              "duration": 61,
+              "response": 5590,
+              "transfer": 5890,
+              "decoded": 5590
+            },
+            {
+              "path": "/api/joint-board?batch=P-026",
+              "start": 288,
+              "duration": 57,
+              "response": 1405,
+              "transfer": 1705,
+              "decoded": 1405
+            },
+            {
+              "path": "/api/joint/claim",
+              "start": 458,
+              "duration": 61,
+              "response": 2744,
+              "transfer": 3044,
+              "decoded": 2744
+            },
+            {
+              "path": "/api/joint-board?batch=P-026",
+              "start": 521,
+              "duration": 55,
+              "response": 2017,
+              "transfer": 2317,
+              "decoded": 2017
+            }
+          ]
+        },
+        {
+          "name": "A-retest-registered",
+          "elapsed": 166,
+          "script": {
+            "response": 0,
+            "transfer": 0,
+            "files": []
+          },
+          "api": {
+            "response": 310,
+            "transfer": 610,
+            "files": [
+              {
+                "path": "/api/reading",
+                "start": 743,
+                "end": 804,
+                "response": 310,
+                "transfer": 610
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/api/reading",
+              "start": 743,
+              "duration": 61,
+              "response": 310,
+              "transfer": 610,
+              "decoded": 310
+            }
+          ]
+        },
+        {
+          "name": "A-complete",
+          "elapsed": 246,
+          "script": {
+            "response": 0,
+            "transfer": 0,
+            "files": []
+          },
+          "api": {
+            "response": 7881,
+            "transfer": 8781,
+            "files": [
+              {
+                "path": "/api/joint-board",
+                "start": 806,
+                "end": 864,
+                "response": 2016,
+                "transfer": 2316
+              },
+              {
+                "path": "/api/joint/complete",
+                "start": 860,
+                "end": 925,
+                "response": 3296,
+                "transfer": 3596
+              },
+              {
+                "path": "/api/joint-board",
+                "start": 927,
+                "end": 983,
+                "response": 2569,
+                "transfer": 2869
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/api/joint-board?batch=P-026",
+              "start": 806,
+              "duration": 57,
+              "response": 2016,
+              "transfer": 2316,
+              "decoded": 2016
+            },
+            {
+              "path": "/api/joint/complete",
+              "start": 860,
+              "duration": 64,
+              "response": 3296,
+              "transfer": 3596,
+              "decoded": 3296
+            },
+            {
+              "path": "/api/joint-board?batch=P-026",
+              "start": 927,
+              "duration": 57,
+              "response": 2569,
+              "transfer": 2869,
+              "decoded": 2569
+            }
+          ]
+        }
+      ],
+      "shifts": []
+    },
+    {
+      "name": "quality-P-026",
+      "cls": 0,
+      "errors": [],
+      "apiCalls": [
+        {
+          "method": "GET",
+          "path": "/api/details?id=P-026",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspect?id=P-026",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/sign",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/details?id=P-026",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspect?id=P-026",
+          "status": 200
+        }
+      ],
+      "segments": [
+        {
+          "name": "Q-sign-P026-2",
+          "elapsed": 646,
+          "script": {
+            "response": 9772,
+            "transfer": 10372,
+            "files": [
+              {
+                "path": "/assets/main-0d1eb8d2.js",
+                "start": 63,
+                "end": 134,
+                "response": 6871,
+                "transfer": 7171
+              },
+              {
+                "path": "/assets/check-1cc9960b.js",
+                "start": 156,
+                "end": 214,
+                "response": 2901,
+                "transfer": 3201
+              }
+            ]
+          },
+          "api": {
+            "response": 8685,
+            "transfer": 10185,
+            "files": [
+              {
+                "path": "/api/details",
+                "start": 217,
+                "end": 274,
+                "response": 919,
+                "transfer": 1219
+              },
+              {
+                "path": "/api/inspect",
+                "start": 217,
+                "end": 276,
+                "response": 1145,
+                "transfer": 1445
+              },
+              {
+                "path": "/api/sign",
+                "start": 451,
+                "end": 511,
+                "response": 4553,
+                "transfer": 4853
+              },
+              {
+                "path": "/api/details",
+                "start": 516,
+                "end": 571,
+                "response": 923,
+                "transfer": 1223
+              },
+              {
+                "path": "/api/inspect",
+                "start": 517,
+                "end": 573,
+                "response": 1145,
+                "transfer": 1445
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/main.css",
+              "start": 63,
+              "duration": 67,
+              "response": 5192,
+              "transfer": 5492,
+              "decoded": 5192
+            },
+            {
+              "path": "/assets/main-0d1eb8d2.js",
+              "start": 63,
+              "duration": 71,
+              "response": 6871,
+              "transfer": 7171,
+              "decoded": 6871
+            },
+            {
+              "path": "/assets/check-1cc9960b.js",
+              "start": 156,
+              "duration": 58,
+              "response": 2901,
+              "transfer": 3201,
+              "decoded": 2901
+            },
+            {
+              "path": "/api/details?id=P-026",
+              "start": 217,
+              "duration": 57,
+              "response": 919,
+              "transfer": 1219,
+              "decoded": 919
+            },
+            {
+              "path": "/api/inspect?id=P-026",
+              "start": 217,
+              "duration": 58,
+              "response": 1145,
+              "transfer": 1445,
+              "decoded": 1145
+            },
+            {
+              "path": "/api/sign",
+              "start": 451,
+              "duration": 60,
+              "response": 4553,
+              "transfer": 4853,
+              "decoded": 4553
+            },
+            {
+              "path": "/api/details?id=P-026",
+              "start": 516,
+              "duration": 55,
+              "response": 923,
+              "transfer": 1223,
+              "decoded": 923
+            },
+            {
+              "path": "/api/inspect?id=P-026",
+              "start": 517,
+              "duration": 57,
+              "response": 1145,
+              "transfer": 1445,
+              "decoded": 1145
+            }
+          ]
+        }
+      ],
+      "shifts": []
+    },
+    {
+      "name": "station-P-024",
+      "cls": 0,
+      "errors": [],
+      "apiCalls": [
+        {
+          "method": "GET",
+          "path": "/api/joint-board?batch=P-024",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/joint/claim",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/joint-board?batch=P-024",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/reading",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/joint-board?batch=P-024",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/joint/complete",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/joint-board?batch=P-024",
+          "status": 200
+        }
+      ],
+      "segments": [
+        {
+          "name": "B-claim",
+          "elapsed": 656,
+          "script": {
+            "response": 19534,
+            "transfer": 20434,
+            "files": [
+              {
+                "path": "/assets/main-0d1eb8d2.js",
+                "start": 71,
+                "end": 142,
+                "response": 6871,
+                "transfer": 7171
+              },
+              {
+                "path": "/assets/board-984ff017.js",
+                "start": 172,
+                "end": 238,
+                "response": 7073,
+                "transfer": 7373
+              },
+              {
+                "path": "/assets/joint-shared-3ffdd788.js",
+                "start": 239,
+                "end": 299,
+                "response": 5590,
+                "transfer": 5890
+              }
+            ]
+          },
+          "api": {
+            "response": 8770,
+            "transfer": 9670,
+            "files": [
+              {
+                "path": "/api/joint-board",
+                "start": 302,
+                "end": 359,
+                "response": 1926,
+                "transfer": 2226
+              },
+              {
+                "path": "/api/joint/claim",
+                "start": 461,
+                "end": 527,
+                "response": 4315,
+                "transfer": 4615
+              },
+              {
+                "path": "/api/joint-board",
+                "start": 531,
+                "end": 588,
+                "response": 2529,
+                "transfer": 2829
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/main.css",
+              "start": 71,
+              "duration": 67,
+              "response": 5192,
+              "transfer": 5492,
+              "decoded": 5192
+            },
+            {
+              "path": "/assets/main-0d1eb8d2.js",
+              "start": 71,
+              "duration": 71,
+              "response": 6871,
+              "transfer": 7171,
+              "decoded": 6871
+            },
+            {
+              "path": "/assets/board-984ff017.js",
+              "start": 172,
+              "duration": 66,
+              "response": 7073,
+              "transfer": 7373,
+              "decoded": 7073
+            },
+            {
+              "path": "/assets/joint-shared-3ffdd788.js",
+              "start": 239,
+              "duration": 60,
+              "response": 5590,
+              "transfer": 5890,
+              "decoded": 5590
+            },
+            {
+              "path": "/api/joint-board?batch=P-024",
+              "start": 302,
+              "duration": 57,
+              "response": 1926,
+              "transfer": 2226,
+              "decoded": 1926
+            },
+            {
+              "path": "/api/joint/claim",
+              "start": 461,
+              "duration": 66,
+              "response": 4315,
+              "transfer": 4615,
+              "decoded": 4315
+            },
+            {
+              "path": "/api/joint-board?batch=P-024",
+              "start": 531,
+              "duration": 57,
+              "response": 2529,
+              "transfer": 2829,
+              "decoded": 2529
+            }
+          ]
+        },
+        {
+          "name": "B-retest-registered",
+          "elapsed": 151,
+          "script": {
+            "response": 0,
+            "transfer": 0,
+            "files": []
+          },
+          "api": {
+            "response": 310,
+            "transfer": 610,
+            "files": [
+              {
+                "path": "/api/reading",
+                "start": 727,
+                "end": 788,
+                "response": 310,
+                "transfer": 610
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/api/reading",
+              "start": 727,
+              "duration": 61,
+              "response": 310,
+              "transfer": 610,
+              "decoded": 310
+            }
+          ]
+        },
+        {
+          "name": "B-complete",
+          "elapsed": 226,
+          "script": {
+            "response": 0,
+            "transfer": 0,
+            "files": []
+          },
+          "api": {
+            "response": 10547,
+            "transfer": 11447,
+            "files": [
+              {
+                "path": "/api/joint-board",
+                "start": 789,
+                "end": 845,
+                "response": 2551,
+                "transfer": 2851
+              },
+              {
+                "path": "/api/joint/complete",
+                "start": 843,
+                "end": 908,
+                "response": 4891,
+                "transfer": 5191
+              },
+              {
+                "path": "/api/joint-board",
+                "start": 909,
+                "end": 966,
+                "response": 3105,
+                "transfer": 3405
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/api/joint-board?batch=P-024",
+              "start": 789,
+              "duration": 56,
+              "response": 2551,
+              "transfer": 2851,
+              "decoded": 2551
+            },
+            {
+              "path": "/api/joint/complete",
+              "start": 843,
+              "duration": 65,
+              "response": 4891,
+              "transfer": 5191,
+              "decoded": 4891
+            },
+            {
+              "path": "/api/joint-board?batch=P-024",
+              "start": 909,
+              "duration": 58,
+              "response": 3105,
+              "transfer": 3405,
+              "decoded": 3105
+            }
+          ]
+        }
+      ],
+      "shifts": []
+    },
+    {
+      "name": "quality-P-024",
+      "cls": 0,
+      "errors": [],
+      "apiCalls": [
+        {
+          "method": "GET",
+          "path": "/api/details?id=P-024",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspect?id=P-024",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/sign",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/details?id=P-024",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/inspect?id=P-024",
+          "status": 200
+        }
+      ],
+      "segments": [
+        {
+          "name": "Q-sign-P024-1",
+          "elapsed": 625,
+          "script": {
+            "response": 9772,
+            "transfer": 10372,
+            "files": [
+              {
+                "path": "/assets/main-0d1eb8d2.js",
+                "start": 64,
+                "end": 135,
+                "response": 6871,
+                "transfer": 7171
+              },
+              {
+                "path": "/assets/check-1cc9960b.js",
+                "start": 151,
+                "end": 209,
+                "response": 2901,
+                "transfer": 3201
+              }
+            ]
+          },
+          "api": {
+            "response": 8323,
+            "transfer": 9823,
+            "files": [
+              {
+                "path": "/api/details",
+                "start": 212,
+                "end": 267,
+                "response": 930,
+                "transfer": 1230
+              },
+              {
+                "path": "/api/inspect",
+                "start": 212,
+                "end": 270,
+                "response": 1164,
+                "transfer": 1464
+              },
+              {
+                "path": "/api/sign",
+                "start": 438,
+                "end": 500,
+                "response": 4133,
+                "transfer": 4433
+              },
+              {
+                "path": "/api/details",
+                "start": 505,
+                "end": 560,
+                "response": 932,
+                "transfer": 1232
+              },
+              {
+                "path": "/api/inspect",
+                "start": 505,
+                "end": 565,
+                "response": 1164,
+                "transfer": 1464
+              }
+            ]
+          },
+          "requests": [
+            {
+              "path": "/main.css",
+              "start": 63,
+              "duration": 67,
+              "response": 5192,
+              "transfer": 5492,
+              "decoded": 5192
+            },
+            {
+              "path": "/assets/main-0d1eb8d2.js",
+              "start": 64,
+              "duration": 71,
+              "response": 6871,
+              "transfer": 7171,
+              "decoded": 6871
+            },
+            {
+              "path": "/assets/check-1cc9960b.js",
+              "start": 151,
+              "duration": 58,
+              "response": 2901,
+              "transfer": 3201,
+              "decoded": 2901
+            },
+            {
+              "path": "/api/details?id=P-024",
+              "start": 212,
+              "duration": 55,
+              "response": 930,
+              "transfer": 1230,
+              "decoded": 930
+            },
+            {
+              "path": "/api/inspect?id=P-024",
+              "start": 212,
+              "duration": 57,
+              "response": 1164,
+              "transfer": 1464,
+              "decoded": 1164
+            },
+            {
+              "path": "/api/sign",
+              "start": 438,
+              "duration": 62,
+              "response": 4133,
+              "transfer": 4433,
+              "decoded": 4133
+            },
+            {
+              "path": "/api/details?id=P-024",
+              "start": 505,
+              "duration": 55,
+              "response": 932,
+              "transfer": 1232,
+              "decoded": 932
+            },
+            {
+              "path": "/api/inspect?id=P-024",
+              "start": 505,
+              "duration": 60,
+              "response": 1164,
+              "transfer": 1464,
+              "decoded": 1164
+            }
+          ]
+        }
+      ],
+      "shifts": []
+    }
+  ],
+  "fatal": null
+}

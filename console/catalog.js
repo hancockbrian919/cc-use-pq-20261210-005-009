@@ -23,7 +23,11 @@ export async function catalog({ read, query, open }) {
     result.offset + result.rows.length < result.total ?
       link('下一页', { ...args, offset: result.offset + result.limit }) : null,
     el('span', {}, '共 ' + result.total + ' 批'));
-  return [title('待检批次'), search,
+  const crossEntry = el('section', { class: 'card cross-entry', 'data-cross-entry': '' },
+    el('div', {}, el('h2', {}, '多批同类异常核对'),
+      el('p', { class: 'secondary' }, '四批概览按各批自己的规格边界绘制厚度/翘曲，区分已签发、当前检测与缺资料，可选定两批证据发起一笔联合复核。')),
+    link('进入跨批分布概览', { view: 'cross' }));
+  return [title('待检批次'), crossEntry, search,
     result.rows.length ? el('section', { class: 'tiles' }, result.rows.map(card)) : el('p', {}, '没有符合条件的批次。'),
     pager];
 }

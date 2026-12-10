@@ -23,6 +23,13 @@ export async function render({ id, read, write, report, refresh, query, open }) 
   const at = el('input', { type: 'datetime-local', value: defaults(info.now), required: true });
   const confirm = el('button', { type: 'submit' }, '登记检测');
   let input, instrument, reason, prior;
+  function priorBlocked(row) {
+    if (!row) return false;
+    if (!row.valid) return true;
+    if (row.metric === 'visual') return row.value === 'mark';
+    const band = info.ranges?.[row.metric];
+    return !!band && (row.value < band.min || row.value > band.max);
+  }
   function reform() {
     prior = stored.readings.findLast(row => row.unit === unit.value && row.metric === metric.value);
     const devices = Object.entries(info.instruments).filter(([, device]) => device.metric === metric.value);
@@ -30,12 +37,16 @@ export async function render({ id, read, write, report, refresh, query, open }) 
       [key, device.name + ' · 有效至 ' + device.until]));
     input = metric.value === 'visual' ? select('value', [['clear', '无瑕疵'], ['mark', '有瑕疵']]) :
       el('input', { required: true, type: 'number', min: 0, max: 3000 });
-    reason = el('input', { maxlength: 120, required: !!prior && !prior.valid });
-    confirm.disabled = !!prior?.valid;
+    const blocked = priorBlocked(prior);
+    reason = el('input', { maxlength: 120, required: blocked });
+    confirm.disabled = !!prior && !blocked;
+    const hint = !prior ? null : prior.valid ?
+      (blocked ? '原读数 #' + prior.id + ' 仪器有效但超出本批规格，将由更晚的有效复测接替' :
+        '当前读数已有效且符合规格，可返回核对结果。') :
+      '将复测失准原读数 #' + prior.id;
     drawer.replaceChildren(field('检测设备', instrument), field('读数', input),
-      prior ? el('p', { 'data-replaces': prior.id }, prior.valid ? '当前读数已有效，可返回核对结果。' :
-        '将复测原读数 #' + prior.id) : null,
-      ...(prior && !prior.valid ? [field('复测依据', reason)] : []));
+      prior ? el('p', { 'data-replaces': prior.id, 'data-prior-blocked': blocked ? '1' : null }, hint) : null,
+      ...(blocked ? [field('复测依据', reason)] : []));
   }
   unit.addEventListener('change', reform);
   metric.addEventListener('change', reform);
@@ -54,7 +65,7 @@ export async function render({ id, read, write, report, refresh, query, open }) 
       else refresh();
     } catch (error) {
       report(error.message, true);
-      confirm.disabled = !!prior?.valid;
+      confirm.disabled = !!prior && !priorBlocked(prior);
     }
   } }, el('h2', {}, '填写读数'), el('div', { class: 'pair' }, field('样件', unit), field('检测项目', metric)),
   drawer, field('检验员', analyst), field('检测时间（UTC）', at), confirm);
