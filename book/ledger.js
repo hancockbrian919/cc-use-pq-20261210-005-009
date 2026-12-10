@@ -6,10 +6,14 @@ import { applySheet } from '../qualification/sheet.js';
 import { capture } from '../qualification/readings.js';
 import { requireTruth, token } from '../qualification/values.js';
 import { cert, seal, sign } from './releases.js';
+import { reviewActions } from './reviews.js';
 
 const operations = { reading: capture, import: applySheet, sign };
 const schema = `
 CREATE TABLE IF NOT EXISTS batch_file (
+  id TEXT PRIMARY KEY, version INTEGER NOT NULL, contents TEXT NOT NULL CHECK(json_valid(contents))
+) STRICT;
+CREATE TABLE IF NOT EXISTS review_case (
   id TEXT PRIMARY KEY, version INTEGER NOT NULL, contents TEXT NOT NULL CHECK(json_valid(contents))
 ) STRICT;
 CREATE TABLE IF NOT EXISTS request (
@@ -52,14 +56,27 @@ export function openLedger(filename, clock = () => new Date()) {
       requireTruth(lot(row.id), 'storage', '账册中有未登记批次', 500);
       verify(row);
     }
+    for (const row of db.prepare('SELECT * FROM review_case').iterate()) {
+      const review = JSON.parse(row.contents);
+      requireTruth(row.id === review.id && row.version === review.revision &&
+        Array.isArray(review.items) && review.items.length >= 2 &&
+        review.items.every(item => lot(item.batch) && item.anchor),
+      'storage', '联合复核文件版本或证据锚点损坏', 500);
+    }
   } catch (error) {
     db.close();
     throw error;
   }
   const lookup = db.prepare('SELECT * FROM batch_file WHERE id=?');
+  const reviewLookup = db.prepare('SELECT * FROM review_case WHERE id=?');
+  const reviewList = db.prepare('SELECT contents FROM review_case ORDER BY id');
   const replay = db.prepare('SELECT * FROM request WHERE key=?');
   const save = db.prepare(`
     INSERT INTO batch_file(id,version,contents) VALUES(?,?,?)
+    ON CONFLICT(id) DO UPDATE SET version=excluded.version,contents=excluded.contents
+  `);
+  const saveReview = db.prepare(`
+    INSERT INTO review_case(id,version,contents) VALUES(?,?,?)
     ON CONFLICT(id) DO UPDATE SET version=excluded.version,contents=excluded.contents
   `);
   const remember = db.prepare('INSERT INTO request(key,signature,payload) VALUES(?,?,?)');
@@ -69,6 +86,15 @@ export function openLedger(filename, clock = () => new Date()) {
     requireTruth(lot(id), 'batch', '批次不存在', 404);
     const row = lookup.get(id);
     return row ? JSON.parse(row.contents) : blank(id);
+  }
+
+  function getReview(id) {
+    const row = reviewLookup.get(id);
+    return row ? JSON.parse(row.contents) : null;
+  }
+
+  function listReviews() {
+    return reviewList.all().map(row => JSON.parse(row.contents));
   }
 
   function perform(action, id, request, input) {
@@ -100,5 +126,32 @@ export function openLedger(filename, clock = () => new Date()) {
     }
   }
 
-  return { get, perform, now, close: () => db.close() };
+  const reviewStore = { get, getReview, listReviews, now };
+
+  function performReview(action, request, input) {
+    requireTruth(Object.hasOwn(reviewActions, action), 'action', '联合复核办件不存在', 404);
+    requireTruth(input && typeof input === 'object' && !Array.isArray(input), 'input', '需要对象请求');
+    token(request, '办理号');
+    const signature = seal({ scope: 'review', action, input });
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      const old = replay.get(request);
+      if (old) {
+        requireTruth(old.signature === signature, 'request', '同一办理号不能提交其他操作', 409);
+        db.exec('COMMIT');
+        return { ...JSON.parse(old.payload), replayed: true };
+      }
+      const review = reviewActions[action](reviewStore, input, now());
+      const response = { review, replayed: false };
+      saveReview.run(review.id, review.revision, JSON.stringify(review));
+      remember.run(request, signature, JSON.stringify(response));
+      db.exec('COMMIT');
+      return response;
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  }
+
+  return { get, perform, getReview, listReviews, performReview, now, close: () => db.close() };
 }

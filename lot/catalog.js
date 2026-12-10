@@ -20,6 +20,9 @@ const batchRows = [
   ['P-028', 'cover', '乙线', '北侧加工组', '2026-12-04'],
 ];
 const boxes = { T1: 'A', T2: 'A', T3: 'B', T4: 'B' };
+export const batchIds = batchRows.map(([id]) => id);
+// 四批同类异常联览的固定样本队列：两种产品规格各两批。
+export const cohortIds = ['P-021', 'P-022', 'P-023', 'P-024'];
 const lots = new Map(batchRows.map(([id, profile, line, team, date]) => [id,
   Object.freeze({ id, profile, line, team, date, title: profiles[profile].title })]));
 
@@ -43,5 +46,6 @@ export function details(id) {
   const current = lot(id);
   if (!current) return null;
   const spec = profiles[current.profile];
-  return { ...current, units: spec.units.map(unit => ({ id: unit, box: sampleBox(unit) })), checks };
+  return { ...current, units: spec.units.map(unit => ({ id: unit, box: sampleBox(unit) })), checks,
+    ranges: { thickness: spec.thickness, distortion: spec.distortion } };
 }

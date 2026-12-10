@@ -4,6 +4,8 @@ import { instruments, readHistory } from '../qualification/readings.js';
 import { integer, Invalid, requireTruth } from '../qualification/values.js';
 import { evidence } from './evidence.js';
 import { certificate, changes, decisionAt, summaries } from './releases.js';
+import { overviewBoard } from './overview.js';
+import { listReviewViews, reviewView } from './reviews.js';
 
 function intValue(value, min, max, name) {
   requireTruth(typeof value === 'string' && /^\d{1,6}$/.test(value), 'number', name + '不是有效整数');
@@ -26,6 +28,14 @@ export function read(ledger, path, params) {
       'filter', '目录查询条件无效');
     return overview(term, line, offset, limit, row => brief(ledger.get(row.id)));
   }
+  if (path === 'overview') {
+    const metric = params.get('metric') ?? 'thickness';
+    const scope = params.get('scope') ?? 'cohort';
+    requireTruth(['cohort', 'all'].includes(scope), 'scope', '联览范围无效');
+    return overviewBoard(ledger, metric, scope);
+  }
+  if (path === 'reviews') return listReviewViews(ledger);
+  if (path === 'review') return reviewView(ledger, params.get('review'));
   const id = params.get('id');
   const info = lot(id);
   requireTruth(info, 'batch', '批次不存在', 404);

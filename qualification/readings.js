@@ -29,6 +29,15 @@ function valueFor(metric, value) {
   return integer(value, 0, 3000, '测量读数');
 }
 
+// 当前裁决读数是否属于必须补查的异常：设备超有效期（失准），或有效设备测得超出
+// 该批产品规格（含外观瑕疵）。已合格的当前读数不得再被复测顶替。
+export function currentAnomaly(reading, info) {
+  if (!reading.valid) return true;
+  if (reading.metric === 'visual') return reading.value === 'mark';
+  const range = profiles[info.profile][reading.metric];
+  return reading.value < range.min || reading.value > range.max;
+}
+
 export function capture(info, file, raw, recordedAt) {
   const details = unitSpec(info, raw, recordedAt);
   const previous = currentReadings(file).get(raw.unit + ':' + raw.metric);
@@ -36,8 +45,8 @@ export function capture(info, file, raw, recordedAt) {
   let reason = null;
   if (previous) {
     requireTruth(raw.replaces === previous.id, 'retest', '请明确选择当前读数作为复测依据', 409);
-    requireTruth(!previous.valid && details.valid && previous.at < details.at,
-      'retest', '仅可用检测时间更晚的有效设备复测失准读数', 422);
+    requireTruth(details.valid && previous.at < details.at && currentAnomaly(previous, info),
+      'retest', '仅可用检测时间更晚的有效设备复测失准或超差读数', 422);
     replaces = previous.id;
     reason = str(raw.reason, 120, '复测依据');
   } else {

@@ -1,5 +1,12 @@
 import { el, field, gridTable, names, readingValue, select, stages, title, tr } from './ui.js';
 
+function isAnomaly(row, ranges) {
+  if (!row.valid) return true;
+  if (row.metric === 'visual') return row.value === 'mark';
+  const range = ranges?.[row.metric];
+  return !!range && (row.value < range.min || row.value > range.max);
+}
+
 function history(rows) {
   const changed = new Set(rows.flatMap(row => row.replaces ? [row.replaces] : []));
   return el('section', { class: 'card', 'data-readings': rows.length },
@@ -22,20 +29,24 @@ export async function render({ id, read, write, report, refresh, query, open }) 
   const analyst = el('input', { maxlength: 28, required: true });
   const at = el('input', { type: 'datetime-local', value: defaults(info.now), required: true });
   const confirm = el('button', { type: 'submit' }, '登记检测');
-  let input, instrument, reason, prior;
+  let input, instrument, reason, prior, priorAnomaly;
   function reform() {
     prior = stored.readings.findLast(row => row.unit === unit.value && row.metric === metric.value);
+    priorAnomaly = prior ? isAnomaly(prior, info.ranges) : false;
     const devices = Object.entries(info.instruments).filter(([, device]) => device.metric === metric.value);
     instrument = select('instrument', devices.map(([key, device]) =>
       [key, device.name + ' · 有效至 ' + device.until]));
     input = metric.value === 'visual' ? select('value', [['clear', '无瑕疵'], ['mark', '有瑕疵']]) :
       el('input', { required: true, type: 'number', min: 0, max: 3000 });
-    reason = el('input', { maxlength: 120, required: !!prior && !prior.valid });
-    confirm.disabled = !!prior?.valid;
+    reason = el('input', { maxlength: 120, required: priorAnomaly });
+    confirm.disabled = !!prior && !priorAnomaly;
+    const hint = !prior ? null : priorAnomaly ?
+      (prior.valid ? '将复测有效仪器的超差原读数 #' + prior.id + '（须更晚的有效设备读数）' :
+        '将复测设备失准原读数 #' + prior.id) :
+      '当前读数有效且符合本批规格，可返回核对结果。';
     drawer.replaceChildren(field('检测设备', instrument), field('读数', input),
-      prior ? el('p', { 'data-replaces': prior.id }, prior.valid ? '当前读数已有效，可返回核对结果。' :
-        '将复测原读数 #' + prior.id) : null,
-      ...(prior && !prior.valid ? [field('复测依据', reason)] : []));
+      hint ? el('p', { 'data-replaces': prior.id, 'data-prior-anomaly': String(priorAnomaly) }, hint) : null,
+      ...(priorAnomaly ? [field('复测依据', reason)] : []));
   }
   unit.addEventListener('change', reform);
   metric.addEventListener('change', reform);
@@ -54,10 +65,10 @@ export async function render({ id, read, write, report, refresh, query, open }) 
       else refresh();
     } catch (error) {
       report(error.message, true);
-      confirm.disabled = !!prior?.valid;
+      confirm.disabled = !!prior && !priorAnomaly;
     }
   } }, el('h2', {}, '填写读数'), el('div', { class: 'pair' }, field('样件', unit), field('检测项目', metric)),
   drawer, field('检验员', analyst), field('检测时间（UTC）', at), confirm);
-  return [title(id + ' 检测录入', '失准读数需保留，并通过有效设备复测。'),
+  return [title(id + ' 检测录入', '失准或有效仪器测得的超差读数都保留，并通过更晚的有效设备复测替代。'),
     el('div', { class: 'columns' }, form, history(stored.readings))];
 }

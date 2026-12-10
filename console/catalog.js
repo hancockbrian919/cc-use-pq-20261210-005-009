@@ -23,7 +23,13 @@ export async function catalog({ read, query, open }) {
     result.offset + result.rows.length < result.total ?
       link('下一页', { ...args, offset: result.offset + result.limit }) : null,
     el('span', {}, '共 ' + result.total + ' 批'));
-  return [title('待检批次'), search,
+  const joint = el('section', { class: 'card joint-entry', 'data-joint-entry': '' },
+    el('h2', {}, '多批同类异常联览'),
+    el('p', { class: 'secondary' }, '同一指标与设备跨四批核对，各批使用自己的规格边界；可从已选定证据发起一笔联合复核，由各批工位分别认领。'),
+    link('打开四批读数联览', { view: 'overview' }),
+    ' · ',
+    link('联合复核办理台', { view: 'reviews' }));
+  return [title('待检批次'), joint, search,
     result.rows.length ? el('section', { class: 'tiles' }, result.rows.map(card)) : el('p', {}, '没有符合条件的批次。'),
     pager];
 }

@@ -13,14 +13,22 @@ test('真实打包让分布和凭据模块只在各自工作区载入', async t 
   const split = await build('split', join(root, 'split'));
   const full = await build('single', join(root, 'single'));
   const main = split.chunks.find(row => row.entry);
-  assert.equal(main.dynamic.length, 5);
+  assert.equal(main.dynamic.length, 7);
   assert.equal(full.chunks.length, 1);
   assert.ok(main.bytes < full.chunks[0].bytes);
   assert.ok(main.brotli < full.chunks[0].brotli);
   assert.ok(!main.modules.includes('console/chart-engine.js'));
   assert.ok(!main.modules.includes('console/proof-card.js'));
+  assert.ok(!main.modules.includes('console/overview.js'));
+  assert.ok(!main.modules.includes('console/reviews.js'));
+  assert.ok(main.dynamic.some(path => /^assets\/overview-[\da-f]+\.js$/.test(path)));
+  assert.ok(main.dynamic.some(path => /^assets\/reviews-[\da-f]+\.js$/.test(path)));
   const chart = split.chunks.find(row => row.modules.includes('console/chart-engine.js'));
   assert.ok(chart.path.startsWith('/assets/chart-'));
+  const overview = split.chunks.find(row => row.modules.includes('console/overview.js'));
+  assert.ok(overview.path.startsWith('/assets/overview-'));
+  const reviews = split.chunks.find(row => row.modules.includes('console/reviews.js'));
+  assert.ok(reviews.path.startsWith('/assets/reviews-'));
   assert.ok(full.chunks[0].modules.includes('console/chart-engine.js'));
   for (const chunk of split.chunks) {
     const file = await readFile(join(root, 'split', chunk.path));

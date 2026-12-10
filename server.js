@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { brotliCompressSync, gzipSync } from 'node:zlib';
 import { lot } from './lot/catalog.js';
 import { previewSheet } from './qualification/sheet.js';
 import { openLedger } from './book/ledger.js';
@@ -11,10 +12,29 @@ import { Invalid, requireTruth } from './qualification/values.js';
 const formats = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 const json = 'application/json';
 
-function write(response, status, type, data, cache = 'no-store') {
-  response.writeHead(status, { 'Content-Type': type + '; charset=utf-8', 'Cache-Control': cache,
-    'X-Content-Type-Options': 'nosniff' });
-  response.end(type === json ? JSON.stringify(data) : data);
+// 生产构建在窄链路上按 Accept-Encoding 协商压缩；压缩后反而更大时回退原样。
+function encodeBody(body, acceptEncoding) {
+  const raw = Buffer.isBuffer(body) ? body : Buffer.from(String(body), 'utf8');
+  const accept = acceptEncoding ?? '';
+  if (/\bbr\b/.test(accept)) {
+    const compressed = brotliCompressSync(raw);
+    if (compressed.length < raw.length) return { body: compressed, encoding: 'br' };
+  }
+  if (/gzip|deflate/.test(accept)) {
+    const compressed = gzipSync(raw);
+    if (compressed.length < raw.length) return { body: compressed, encoding: 'gzip' };
+  }
+  return { body: raw, encoding: null };
+}
+
+function write(response, status, type, data, cache = 'no-store', acceptEncoding = '') {
+  const payload = type === json ? JSON.stringify(data) : data;
+  const { body, encoding } = encodeBody(payload, acceptEncoding);
+  const headers = { 'Content-Type': type + '; charset=utf-8', 'Cache-Control': cache,
+    'X-Content-Type-Options': 'nosniff', 'Vary': 'Accept-Encoding', 'Content-Length': body.length };
+  if (encoding) headers['Content-Encoding'] = encoding;
+  response.writeHead(status, headers);
+  response.end(body);
 }
 
 async function readBody(request) {
@@ -44,7 +64,7 @@ async function staticAsset(request, response, root, path) {
   try {
     const bytes = await readFile(resolve(root, name));
     write(response, 200, formats[extname(name)], bytes, name.startsWith('assets/') ?
-      'public, max-age=31536000, immutable' : 'no-cache');
+      'public, max-age=31536000, immutable' : 'no-cache', request.headers['accept-encoding'] ?? '');
   } catch (error) {
     if (error.code === 'ENOENT') throw new Invalid('path', '未找到构建资源，请先执行构建', 404);
     throw error;
@@ -53,13 +73,14 @@ async function staticAsset(request, response, root, path) {
 
 async function dispatch(ledger, request, response, url) {
   const path = url.pathname.slice(5);
+  const encoding = request.headers['accept-encoding'] ?? '';
   if (request.method === 'GET') {
     const result = read(ledger, path, url.searchParams);
     if (path === 'certificate') {
       response.setHeader('Content-Disposition', 'attachment; filename="' + result.filename + '"');
-      write(response, 200, 'text/csv', result.content);
+      write(response, 200, 'text/csv', result.content, 'no-store', encoding);
     } else {
-      write(response, 200, json, result);
+      write(response, 200, json, result, 'no-store', encoding);
     }
     return;
   }
@@ -69,11 +90,17 @@ async function dispatch(ledger, request, response, url) {
     const info = lot(body.id);
     requireTruth(info, 'batch', '批次不存在', 404);
     requireTruth(body.data && typeof body.data === 'object', 'input', '需要对象请求');
-    write(response, 200, json, previewSheet(info, ledger.get(body.id), body.data, ledger.now()));
+    write(response, 200, json, previewSheet(info, ledger.get(body.id), body.data, ledger.now()),
+      'no-store', encoding);
+    return;
+  }
+  if (path.startsWith('review-')) {
+    const result = ledger.performReview(path, body.request, body.data);
+    write(response, result.replayed ? 200 : 201, json, result, 'no-store', encoding);
     return;
   }
   const result = ledger.perform(path, body.id, body.request, body.data);
-  write(response, result.replayed ? 200 : 201, json, result);
+  write(response, result.replayed ? 200 : 201, json, result, 'no-store', encoding);
 }
 
 export function station(ledger, directory) {
@@ -84,10 +111,12 @@ export function station(ledger, directory) {
       else await staticAsset(request, response, directory, url.pathname);
     } catch (error) {
       if (error instanceof Invalid) {
-        write(response, error.status, json, { code: error.code, message: error.message, details: error.details });
+        write(response, error.status, json, { code: error.code, message: error.message, details: error.details },
+          'no-store', request.headers['accept-encoding'] ?? '');
       } else {
         console.error(error);
-        write(response, 500, json, { code: 'server', message: '账册暂时不可用' });
+        write(response, 500, json, { code: 'server', message: '账册暂时不可用' },
+          'no-store', request.headers['accept-encoding'] ?? '');
       }
     }
   });

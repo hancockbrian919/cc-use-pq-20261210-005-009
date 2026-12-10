@@ -7,6 +7,8 @@ const views = {
   input: ['检测录入', () => import('./register.js')],
   chart: ['读数分布', () => import('./chart.js')],
   archive: ['签发档案', () => import('./archive.js')],
+  overview: ['多批联览', () => import('./overview.js')],
+  reviews: ['联合复核', () => import('./reviews.js')],
 };
 const main = document.querySelector('#main');
 const feedback = document.querySelector('#feedback');
@@ -20,9 +22,16 @@ function open(args) {
 
 function scope(id, area) {
   return el('nav', { 'aria-label': '批次工作区' }, link('批次目录', {}),
-    Object.entries(views).map(([view, [name]]) => el('a', {
+    Object.entries(views).filter(([view]) => view !== 'overview' && view !== 'reviews').map(([view, [name]]) => el('a', {
       href: '/?' + new URLSearchParams({ view, id }), 'aria-current': view === area ? 'page' : null,
     }, name)));
+}
+
+function globalScope(area) {
+  return el('nav', { 'aria-label': '联合复核工作区' },
+    link('批次目录', {}),
+    el('a', { href: '/?view=overview', 'aria-current': area === 'overview' ? 'page' : null }, '多批联览'),
+    el('a', { href: '/?view=reviews', 'aria-current': area === 'reviews' ? 'page' : null }, '联合复核'));
 }
 
 async function submit(path, id, data) {
@@ -47,10 +56,11 @@ async function render() {
   const query = new URL(location.href).searchParams;
   const id = query.get('id');
   const requested = query.get('view');
-  const area = id && Object.hasOwn(views, requested) ? requested : 'catalog';
-  const read = (path, args) => api(path, { ...(id && area !== 'catalog' ? { id } : {}), ...args },
+  const globalView = requested === 'overview' || requested === 'reviews';
+  const area = Object.hasOwn(views, requested) && (globalView || id) ? requested : 'catalog';
+  const read = (path, args) => api(path, { ...(id && area !== 'catalog' && !globalView ? { id } : {}), ...args },
     { signal: controller.signal });
-  const write = (path, data) => submit(path, id, data);
+  const write = (path, data) => submit(path, globalView ? null : id, data);
   const report = (message, error = false) => {
     if (!live()) return;
     feedback.textContent = message;
@@ -59,7 +69,8 @@ async function render() {
   const refresh = () => { if (live()) void render(); };
   main.removeAttribute('data-area');
   main.setAttribute('aria-busy', 'true');
-  main.replaceChildren(...(area === 'catalog' ? [] : [scope(id, area)]));
+  main.replaceChildren(...(area === 'catalog' ? [] :
+    [globalView ? globalScope(area) : scope(id, area)]));
   report('');
   try {
     const view = area === 'catalog' ? catalog : (await views[area][1]()).render;

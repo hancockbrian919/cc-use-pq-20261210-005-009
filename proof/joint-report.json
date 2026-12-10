@@ -1,0 +1,969 @@
+{
+  "generatedAt": "2026-12-10T09:00:28.497Z",
+  "chromium": "141.0.7390.37",
+  "conditions": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "mobile": true,
+    "latencyMs": 50,
+    "downKbps": 640,
+    "upKbps": 270,
+    "cpuThrottlingRate": 3,
+    "cacheDisabled": true,
+    "compression": "server negotiates br/gzip by Accept-Encoding",
+    "build": "rollup split production"
+  },
+  "budget": {
+    "limit": 16384,
+    "scriptTransfer": 7392,
+    "apiTransfer": 801,
+    "totalTransfer": 8193,
+    "scriptResponse": 6792,
+    "apiResponse": 501,
+    "ok": true
+  },
+  "cls": 0,
+  "viewport": 390,
+  "width": 390,
+  "phases": [
+    {
+      "name": "overview-locate",
+      "elapsed": 384,
+      "script": {
+        "response": 6792,
+        "transfer": 7392,
+        "files": [
+          {
+            "path": "/assets/main-22d8ae26.js",
+            "start": 69,
+            "end": 131,
+            "response": 2918,
+            "transfer": 3218
+          },
+          {
+            "path": "/assets/overview-7a95be39.js",
+            "start": 155,
+            "end": 213,
+            "response": 3874,
+            "transfer": 4174
+          }
+        ]
+      },
+      "api": {
+        "response": 501,
+        "transfer": 801,
+        "files": [
+          {
+            "path": "/api/overview",
+            "start": 219,
+            "end": 274,
+            "response": 501,
+            "transfer": 801
+          }
+        ]
+      }
+    },
+    {
+      "name": "single-chart",
+      "elapsed": 402,
+      "script": {
+        "response": 1903,
+        "transfer": 2203,
+        "files": [
+          {
+            "path": "/assets/chart-90358b36.js",
+            "start": 574,
+            "end": 630,
+            "response": 1903,
+            "transfer": 2203
+          }
+        ]
+      },
+      "api": {
+        "response": 283,
+        "transfer": 1183,
+        "files": [
+          {
+            "path": "/api/reviews",
+            "start": 480,
+            "end": 534,
+            "response": 14,
+            "transfer": 314
+          },
+          {
+            "path": "/api/archive",
+            "start": 633,
+            "end": 687,
+            "response": 134,
+            "transfer": 434
+          },
+          {
+            "path": "/api/distribution",
+            "start": 694,
+            "end": 748,
+            "response": 135,
+            "transfer": 435
+          }
+        ]
+      }
+    },
+    {
+      "name": "reopen-overview",
+      "elapsed": 129,
+      "script": {
+        "response": 0,
+        "transfer": 0,
+        "files": []
+      },
+      "api": {
+        "response": 501,
+        "transfer": 801,
+        "files": [
+          {
+            "path": "/api/overview",
+            "start": 825,
+            "end": 880,
+            "response": 501,
+            "transfer": 801
+          }
+        ]
+      }
+    },
+    {
+      "name": "select-evidence",
+      "elapsed": 144,
+      "script": {
+        "response": 0,
+        "transfer": 0,
+        "files": []
+      },
+      "api": {
+        "response": 0,
+        "transfer": 0,
+        "files": []
+      }
+    },
+    {
+      "name": "review-created",
+      "elapsed": 291,
+      "script": {
+        "response": 3651,
+        "transfer": 3951,
+        "files": [
+          {
+            "path": "/assets/reviews-c702f79e.js",
+            "start": 1158,
+            "end": 1216,
+            "response": 3651,
+            "transfer": 3951
+          }
+        ]
+      },
+      "api": {
+        "response": 1400,
+        "transfer": 2000,
+        "files": [
+          {
+            "path": "/api/review-create",
+            "start": 1098,
+            "end": 1153,
+            "response": 663,
+            "transfer": 963
+          },
+          {
+            "path": "/api/review",
+            "start": 1220,
+            "end": 1275,
+            "response": 737,
+            "transfer": 1037
+          }
+        ]
+      }
+    },
+    {
+      "name": "claim-p021",
+      "elapsed": 320,
+      "script": {
+        "response": 0,
+        "transfer": 0,
+        "files": []
+      },
+      "api": {
+        "response": 1546,
+        "transfer": 2146,
+        "files": [
+          {
+            "path": "/api/review-claim",
+            "start": 1452,
+            "end": 1509,
+            "response": 737,
+            "transfer": 1037
+          },
+          {
+            "path": "/api/review",
+            "start": 1516,
+            "end": 1570,
+            "response": 809,
+            "transfer": 1109
+          }
+        ]
+      }
+    },
+    {
+      "name": "retest-p021",
+      "elapsed": 511,
+      "script": {
+        "response": 1592,
+        "transfer": 1892,
+        "files": [
+          {
+            "path": "/assets/register-fb0a36b5.js",
+            "start": 1698,
+            "end": 1755,
+            "response": 1592,
+            "transfer": 1892
+          }
+        ]
+      },
+      "api": {
+        "response": 1668,
+        "transfer": 3168,
+        "files": [
+          {
+            "path": "/api/details",
+            "start": 1758,
+            "end": 1811,
+            "response": 395,
+            "transfer": 695
+          },
+          {
+            "path": "/api/history",
+            "start": 1758,
+            "end": 1814,
+            "response": 259,
+            "transfer": 559
+          },
+          {
+            "path": "/api/reading",
+            "start": 1982,
+            "end": 2043,
+            "response": 253,
+            "transfer": 553
+          },
+          {
+            "path": "/api/details",
+            "start": 2049,
+            "end": 2102,
+            "response": 394,
+            "transfer": 694
+          },
+          {
+            "path": "/api/history",
+            "start": 2049,
+            "end": 2104,
+            "response": 367,
+            "transfer": 667
+          }
+        ]
+      }
+    },
+    {
+      "name": "reopen-after-retest",
+      "elapsed": 139,
+      "script": {
+        "response": 0,
+        "transfer": 0,
+        "files": []
+      },
+      "api": {
+        "response": 497,
+        "transfer": 797,
+        "files": [
+          {
+            "path": "/api/overview",
+            "start": 2225,
+            "end": 2280,
+            "response": 497,
+            "transfer": 797
+          }
+        ]
+      }
+    },
+    {
+      "name": "pin-anchor",
+      "elapsed": 264,
+      "script": {
+        "response": 0,
+        "transfer": 0,
+        "files": []
+      },
+      "api": {
+        "response": 1122,
+        "transfer": 1722,
+        "files": [
+          {
+            "path": "/api/reviews",
+            "start": 2375,
+            "end": 2430,
+            "response": 213,
+            "transfer": 513
+          },
+          {
+            "path": "/api/review",
+            "start": 2491,
+            "end": 2545,
+            "response": 909,
+            "transfer": 1209
+          }
+        ]
+      }
+    },
+    {
+      "name": "complete-p021",
+      "elapsed": 252,
+      "script": {
+        "response": 0,
+        "transfer": 0,
+        "files": []
+      },
+      "api": {
+        "response": 1943,
+        "transfer": 2543,
+        "files": [
+          {
+            "path": "/api/review-complete",
+            "start": 2630,
+            "end": 2688,
+            "response": 888,
+            "transfer": 1188
+          },
+          {
+            "path": "/api/review",
+            "start": 2693,
+            "end": 2746,
+            "response": 1055,
+            "transfer": 1355
+          }
+        ]
+      }
+    },
+    {
+      "name": "sign-p021",
+      "elapsed": 568,
+      "script": {
+        "response": 1130,
+        "transfer": 1430,
+        "files": [
+          {
+            "path": "/assets/check-b793da55.js",
+            "start": 2862,
+            "end": 2917,
+            "response": 1130,
+            "transfer": 1430
+          }
+        ]
+      },
+      "api": {
+        "response": 2118,
+        "transfer": 3618,
+        "files": [
+          {
+            "path": "/api/details",
+            "start": 2919,
+            "end": 2974,
+            "response": 394,
+            "transfer": 694
+          },
+          {
+            "path": "/api/inspect",
+            "start": 2919,
+            "end": 2977,
+            "response": 285,
+            "transfer": 585
+          },
+          {
+            "path": "/api/sign",
+            "start": 3187,
+            "end": 3248,
+            "response": 757,
+            "transfer": 1057
+          },
+          {
+            "path": "/api/details",
+            "start": 3255,
+            "end": 3309,
+            "response": 397,
+            "transfer": 697
+          },
+          {
+            "path": "/api/inspect",
+            "start": 3255,
+            "end": 3311,
+            "response": 285,
+            "transfer": 585
+          }
+        ]
+      }
+    },
+    {
+      "name": "basis-fact",
+      "elapsed": 320,
+      "script": {
+        "response": 0,
+        "transfer": 0,
+        "files": []
+      },
+      "api": {
+        "response": 1307,
+        "transfer": 1907,
+        "files": [
+          {
+            "path": "/api/reading",
+            "start": 3435,
+            "end": 3524,
+            "response": 222,
+            "transfer": 522
+          },
+          {
+            "path": "/api/review",
+            "start": 3574,
+            "end": 3637,
+            "response": 1085,
+            "transfer": 1385
+          }
+        ]
+      }
+    },
+    {
+      "name": "reconfirm-p022",
+      "elapsed": 341,
+      "script": {
+        "response": 0,
+        "transfer": 0,
+        "files": []
+      },
+      "api": {
+        "response": 2215,
+        "transfer": 2815,
+        "files": [
+          {
+            "path": "/api/review-reconfirm",
+            "start": 3832,
+            "end": 3898,
+            "response": 1013,
+            "transfer": 1313
+          },
+          {
+            "path": "/api/review",
+            "start": 3913,
+            "end": 3970,
+            "response": 1202,
+            "transfer": 1502
+          }
+        ]
+      }
+    },
+    {
+      "name": "claim-p022",
+      "elapsed": 331,
+      "script": {
+        "response": 0,
+        "transfer": 0,
+        "files": []
+      },
+      "api": {
+        "response": 2239,
+        "transfer": 2839,
+        "files": [
+          {
+            "path": "/api/review-claim",
+            "start": 4148,
+            "end": 4208,
+            "response": 1024,
+            "transfer": 1324
+          },
+          {
+            "path": "/api/review",
+            "start": 4215,
+            "end": 4270,
+            "response": 1215,
+            "transfer": 1515
+          }
+        ]
+      }
+    },
+    {
+      "name": "complete-p022",
+      "elapsed": 306,
+      "script": {
+        "response": 0,
+        "transfer": 0,
+        "files": []
+      },
+      "api": {
+        "response": 2363,
+        "transfer": 2963,
+        "files": [
+          {
+            "path": "/api/review-complete",
+            "start": 4471,
+            "end": 4532,
+            "response": 1088,
+            "transfer": 1388
+          },
+          {
+            "path": "/api/review",
+            "start": 4537,
+            "end": 4595,
+            "response": 1275,
+            "transfer": 1575
+          }
+        ]
+      }
+    },
+    {
+      "name": "verify-original-number",
+      "elapsed": 351,
+      "script": {
+        "response": 1959,
+        "transfer": 2259,
+        "files": [
+          {
+            "path": "/assets/archive-40a918e3.js",
+            "start": 4750,
+            "end": 4808,
+            "response": 1959,
+            "transfer": 2259
+          }
+        ]
+      },
+      "api": {
+        "response": 1122,
+        "transfer": 2022,
+        "files": [
+          {
+            "path": "/api/archive",
+            "start": 4811,
+            "end": 4864,
+            "response": 188,
+            "transfer": 488
+          },
+          {
+            "path": "/api/decision",
+            "start": 4866,
+            "end": 4920,
+            "response": 663,
+            "transfer": 963
+          },
+          {
+            "path": "/api/evidence",
+            "start": 4942,
+            "end": 4996,
+            "response": 271,
+            "transfer": 571
+          }
+        ]
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/assets/main-22d8ae26.js",
+      "start": 69,
+      "end": 131,
+      "duration": 62,
+      "response": 2918,
+      "transfer": 3218,
+      "status": 200
+    },
+    {
+      "path": "/assets/overview-7a95be39.js",
+      "start": 155,
+      "end": 213,
+      "duration": 58,
+      "response": 3874,
+      "transfer": 4174,
+      "status": 200
+    },
+    {
+      "path": "/api/overview?metric=thickness&scope=cohort",
+      "start": 219,
+      "end": 274,
+      "duration": 55,
+      "response": 501,
+      "transfer": 801,
+      "status": 200
+    },
+    {
+      "path": "/api/reviews",
+      "start": 480,
+      "end": 534,
+      "duration": 55,
+      "response": 14,
+      "transfer": 314,
+      "status": 200
+    },
+    {
+      "path": "/assets/chart-90358b36.js",
+      "start": 574,
+      "end": 630,
+      "duration": 57,
+      "response": 1903,
+      "transfer": 2203,
+      "status": 200
+    },
+    {
+      "path": "/api/archive?id=P-021",
+      "start": 633,
+      "end": 687,
+      "duration": 54,
+      "response": 134,
+      "transfer": 434,
+      "status": 200
+    },
+    {
+      "path": "/api/distribution?id=P-021&metric=thickness",
+      "start": 694,
+      "end": 748,
+      "duration": 54,
+      "response": 135,
+      "transfer": 435,
+      "status": 200
+    },
+    {
+      "path": "/api/overview?metric=thickness&scope=cohort",
+      "start": 825,
+      "end": 880,
+      "duration": 55,
+      "response": 501,
+      "transfer": 801,
+      "status": 200
+    },
+    {
+      "path": "/api/review-create",
+      "start": 1098,
+      "end": 1153,
+      "duration": 55,
+      "response": 663,
+      "transfer": 963,
+      "status": 201
+    },
+    {
+      "path": "/assets/reviews-c702f79e.js",
+      "start": 1158,
+      "end": 1216,
+      "duration": 58,
+      "response": 3651,
+      "transfer": 3951,
+      "status": 200
+    },
+    {
+      "path": "/api/review?review=JR-0001",
+      "start": 1220,
+      "end": 1275,
+      "duration": 55,
+      "response": 737,
+      "transfer": 1037,
+      "status": 200
+    },
+    {
+      "path": "/api/review-claim",
+      "start": 1452,
+      "end": 1509,
+      "duration": 57,
+      "response": 737,
+      "transfer": 1037,
+      "status": 201
+    },
+    {
+      "path": "/api/review?review=JR-0001",
+      "start": 1516,
+      "end": 1570,
+      "duration": 55,
+      "response": 809,
+      "transfer": 1109,
+      "status": 200
+    },
+    {
+      "path": "/assets/register-fb0a36b5.js",
+      "start": 1698,
+      "end": 1755,
+      "duration": 57,
+      "response": 1592,
+      "transfer": 1892,
+      "status": 200
+    },
+    {
+      "path": "/api/details?id=P-021",
+      "start": 1758,
+      "end": 1811,
+      "duration": 53,
+      "response": 395,
+      "transfer": 695,
+      "status": 200
+    },
+    {
+      "path": "/api/history?id=P-021",
+      "start": 1758,
+      "end": 1814,
+      "duration": 56,
+      "response": 259,
+      "transfer": 559,
+      "status": 200
+    },
+    {
+      "path": "/api/reading",
+      "start": 1982,
+      "end": 2043,
+      "duration": 61,
+      "response": 253,
+      "transfer": 553,
+      "status": 201
+    },
+    {
+      "path": "/api/details?id=P-021",
+      "start": 2049,
+      "end": 2102,
+      "duration": 53,
+      "response": 394,
+      "transfer": 694,
+      "status": 200
+    },
+    {
+      "path": "/api/history?id=P-021",
+      "start": 2049,
+      "end": 2104,
+      "duration": 55,
+      "response": 367,
+      "transfer": 667,
+      "status": 200
+    },
+    {
+      "path": "/api/overview?metric=thickness&scope=cohort",
+      "start": 2225,
+      "end": 2280,
+      "duration": 55,
+      "response": 497,
+      "transfer": 797,
+      "status": 200
+    },
+    {
+      "path": "/api/reviews",
+      "start": 2375,
+      "end": 2430,
+      "duration": 56,
+      "response": 213,
+      "transfer": 513,
+      "status": 200
+    },
+    {
+      "path": "/api/review?review=JR-0001",
+      "start": 2491,
+      "end": 2545,
+      "duration": 53,
+      "response": 909,
+      "transfer": 1209,
+      "status": 200
+    },
+    {
+      "path": "/api/review-complete",
+      "start": 2630,
+      "end": 2688,
+      "duration": 58,
+      "response": 888,
+      "transfer": 1188,
+      "status": 201
+    },
+    {
+      "path": "/api/review?review=JR-0001",
+      "start": 2693,
+      "end": 2746,
+      "duration": 53,
+      "response": 1055,
+      "transfer": 1355,
+      "status": 200
+    },
+    {
+      "path": "/assets/check-b793da55.js",
+      "start": 2862,
+      "end": 2917,
+      "duration": 55,
+      "response": 1130,
+      "transfer": 1430,
+      "status": 200
+    },
+    {
+      "path": "/api/details?id=P-021",
+      "start": 2919,
+      "end": 2974,
+      "duration": 55,
+      "response": 394,
+      "transfer": 694,
+      "status": 200
+    },
+    {
+      "path": "/api/inspect?id=P-021",
+      "start": 2919,
+      "end": 2977,
+      "duration": 57,
+      "response": 285,
+      "transfer": 585,
+      "status": 200
+    },
+    {
+      "path": "/api/sign",
+      "start": 3187,
+      "end": 3248,
+      "duration": 61,
+      "response": 757,
+      "transfer": 1057,
+      "status": 201
+    },
+    {
+      "path": "/api/details?id=P-021",
+      "start": 3255,
+      "end": 3309,
+      "duration": 54,
+      "response": 397,
+      "transfer": 697,
+      "status": 200
+    },
+    {
+      "path": "/api/inspect?id=P-021",
+      "start": 3255,
+      "end": 3311,
+      "duration": 56,
+      "response": 285,
+      "transfer": 585,
+      "status": 200
+    },
+    {
+      "path": "/api/reading",
+      "start": 3435,
+      "end": 3524,
+      "duration": 89,
+      "response": 222,
+      "transfer": 522,
+      "status": 201
+    },
+    {
+      "path": "/api/review?review=JR-0001",
+      "start": 3574,
+      "end": 3637,
+      "duration": 63,
+      "response": 1085,
+      "transfer": 1385,
+      "status": 200
+    },
+    {
+      "path": "/api/review-reconfirm",
+      "start": 3832,
+      "end": 3898,
+      "duration": 66,
+      "response": 1013,
+      "transfer": 1313,
+      "status": 201
+    },
+    {
+      "path": "/api/review?review=JR-0001",
+      "start": 3913,
+      "end": 3970,
+      "duration": 57,
+      "response": 1202,
+      "transfer": 1502,
+      "status": 200
+    },
+    {
+      "path": "/api/review-claim",
+      "start": 4148,
+      "end": 4208,
+      "duration": 60,
+      "response": 1024,
+      "transfer": 1324,
+      "status": 201
+    },
+    {
+      "path": "/api/review?review=JR-0001",
+      "start": 4215,
+      "end": 4270,
+      "duration": 55,
+      "response": 1215,
+      "transfer": 1515,
+      "status": 200
+    },
+    {
+      "path": "/api/review-complete",
+      "start": 4471,
+      "end": 4532,
+      "duration": 61,
+      "response": 1088,
+      "transfer": 1388,
+      "status": 201
+    },
+    {
+      "path": "/api/review?review=JR-0001",
+      "start": 4537,
+      "end": 4595,
+      "duration": 58,
+      "response": 1275,
+      "transfer": 1575,
+      "status": 200
+    },
+    {
+      "path": "/assets/archive-40a918e3.js",
+      "start": 4750,
+      "end": 4808,
+      "duration": 58,
+      "response": 1959,
+      "transfer": 2259,
+      "status": 200
+    },
+    {
+      "path": "/api/archive?id=P-021",
+      "start": 4811,
+      "end": 4864,
+      "duration": 53,
+      "response": 188,
+      "transfer": 488,
+      "status": 200
+    },
+    {
+      "path": "/api/decision?id=P-021&number=1",
+      "start": 4866,
+      "end": 4920,
+      "duration": 54,
+      "response": 663,
+      "transfer": 963,
+      "status": 200
+    },
+    {
+      "path": "/api/evidence?id=P-021&number=1&reading=7",
+      "start": 4942,
+      "end": 4996,
+      "duration": 55,
+      "response": 271,
+      "transfer": 571,
+      "status": 200
+    },
+    {
+      "path": "/api/review?review=JR-0001",
+      "start": 5063,
+      "end": 5120,
+      "duration": 57,
+      "response": 1275,
+      "transfer": 1575,
+      "status": 200
+    }
+  ],
+  "outcome": {
+    "reviewId": "JR-0001",
+    "p21Retest": 10,
+    "p21NewDecision": 2,
+    "p22FactRetest": 7,
+    "budgetSegment": "overview-locate",
+    "timeline": "2026-12-10 09:00:00 UTCP-021 复核项随联合复核 JR-0001 发出2026-12-10 09:00:00 UTCP-021 由 甲线 · 北侧加工组工位（认领人 沈工位）认领，承接锁定证据2026-12-10 09:00:00 UTCP-021 完成复测与核对（补测 #10）2026-12-10 09:00:00 UTCP-022 复核项随联合复核 JR-0001 发出2026-12-10 09:00:00 UTCP-022 由 乙线 · 南侧加工组工位（认领人 罗工位）认领，承接锁定证据2026-12-10 09:00:00 UTCP-022 经复盘员 林岚 重新确认（依据已变化）2026-12-10 09:00:00 UTCP-022 完成复测与核对（补测 #7）"
+  },
+  "errors": []
+}

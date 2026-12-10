@@ -58,11 +58,21 @@ export async function observe(browser, origin, scenario, narrow = false) {
       marks: performance.getEntriesByType('mark').map(row => [row.name, row.startTime]),
     }));
     const coverage = await page.coverage.stopJSCoverage();
+    const requests = observed.resources
+      .filter(row => {
+        const path = new URL(row.name).pathname;
+        return path.startsWith('/assets/') || path.startsWith('/api/');
+      })
+      .map(row => ({ path: new URL(row.name).pathname + new URL(row.name).search,
+        start: Math.round(row.startTime), end: Math.round(row.responseEnd),
+        duration: Math.round(row.responseEnd - row.startTime),
+        response: row.encodedBodySize, transfer: row.transferSize, status: row.responseStatus ?? null }));
     return { chromium: browser.version(), narrow, outcome, errors,
       phases: marks.map(({ name, time }, index) => {
         const previous = marks[index - 1]?.time ?? 0;
         return { name, elapsed: Math.round(time - previous), ...transfer(observed.resources, previous, time) };
       }),
+      requests,
       coverage: execution(coverage, origin), cls: layout(observed.shifts),
       viewport: observed.viewport, width: observed.width, marks: observed.marks,
     };
